@@ -7,8 +7,8 @@ from src.startup.worker import start_analysis_worker
 
 
 async def test_start_analysis_worker_schedules_background_task(
-        mocker,
-        mock_settings: Settings,
+    mocker,
+    mock_settings: Settings,
 ) -> None:
     """Nominal: instantiates AnalysisWorker with settings/engines and schedules an asyncio.Task."""
     mock_json = MagicMock()
@@ -47,8 +47,8 @@ async def test_start_analysis_worker_schedules_background_task(
 
 
 async def test_start_analysis_worker_forwards_progress_service(
-        mocker,
-        mock_settings: Settings,
+    mocker,
+    mock_settings: Settings,
 ) -> None:
     """Forwards optional JobProgressService instance to AnalysisWorker."""
     mock_progress = MagicMock(spec=JobProgressService)

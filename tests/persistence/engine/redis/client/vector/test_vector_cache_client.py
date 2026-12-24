@@ -76,11 +76,14 @@ def test_sync_lifespan_catalog_critical_failure(vector_cache: VectorCacheClient)
     When synchronizing the catalog during lifespan initialization,
     Then it must propagate the exception to guarantee a fast-fail application crash.
     """
-    with patch.object(
-        RedisDriver,
-        "get_index_vector_fields_catalog",
-        side_effect=ValueError("Schema corrupted"),
-    ), pytest.raises(ValueError, match="Schema corrupted"):
+    with (
+        patch.object(
+            RedisDriver,
+            "get_index_vector_fields_catalog",
+            side_effect=ValueError("Schema corrupted"),
+        ),
+        pytest.raises(ValueError, match="Schema corrupted"),
+    ):
         vector_cache.sync_lifespan_catalog()
 
 

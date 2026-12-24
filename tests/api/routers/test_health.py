@@ -20,15 +20,15 @@ from fastapi.testclient import TestClient
     ],
 )
 def test_health_check(
-        mock_json_cache,
-        mock_vector_cache,
-        mock_queue_cache,
-        mock_client: TestClient,
-        json_status: bool,
-        vector_status: bool,
-        queue_status: bool,
-        expected_status: int,
-        expected_json: dict[str, Any],
+    mock_json_cache,
+    mock_vector_cache,
+    mock_queue_cache,
+    mock_client: TestClient,
+    json_status: bool,
+    vector_status: bool,
+    queue_status: bool,
+    expected_status: int,
+    expected_json: dict[str, Any],
 ) -> None:
     """Test health check route for persistence connexions pools"""
     mock_json_cache.health.return_value = json_status

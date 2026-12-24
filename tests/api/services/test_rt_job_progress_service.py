@@ -2,7 +2,6 @@ import logging
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-
 from src.api.services import JobProgressService
 from src.api.websocket import WebSocketConnectionManager
 
@@ -17,8 +16,8 @@ def mock_connection_manager() -> MagicMock:
 
 @pytest.fixture
 def progress_service(
-        mock_queue_cache: MagicMock,
-        mock_connection_manager: MagicMock,
+    mock_queue_cache: MagicMock,
+    mock_connection_manager: MagicMock,
 ) -> JobProgressService:
     """Return a configured JobProgressService backed by mocks."""
     return JobProgressService(
@@ -28,8 +27,8 @@ def progress_service(
 
 
 def test_get_snapshot_computes_totals_and_tracks_in_flight_jobs(
-        progress_service: JobProgressService,
-        mock_queue_cache: MagicMock,
+    progress_service: JobProgressService,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Computes processed, pending, in_progress, and total accurately and clamps in_progress >= 0."""
     mock_queue_cache.get_done.return_value = ["job:1", "job:2"]
@@ -59,9 +58,9 @@ def test_get_snapshot_computes_totals_and_tracks_in_flight_jobs(
 
 @pytest.mark.asyncio
 async def test_notify_progress_broadcasts_snapshot(
-        progress_service: JobProgressService,
-        mock_queue_cache: MagicMock,
-        mock_connection_manager: MagicMock,
+    progress_service: JobProgressService,
+    mock_queue_cache: MagicMock,
+    mock_connection_manager: MagicMock,
 ) -> None:
     """Computes current snapshot and broadcasts it to active WebSocket clients."""
     mock_queue_cache.get_done.return_value = ["job:1"]
@@ -81,10 +80,10 @@ async def test_notify_progress_broadcasts_snapshot(
 
 @pytest.mark.asyncio
 async def test_notify_progress_logs_warning_when_broadcast_fails(
-        progress_service: JobProgressService,
-        mock_queue_cache: MagicMock,
-        mock_connection_manager: MagicMock,
-        caplog,
+    progress_service: JobProgressService,
+    mock_queue_cache: MagicMock,
+    mock_connection_manager: MagicMock,
+    caplog,
 ) -> None:
     """Logs a warning without raising when snapshot computation or broadcast fails."""
     mock_queue_cache.get_done.side_effect = RuntimeError("Redis timeout")
@@ -93,4 +92,7 @@ async def test_notify_progress_logs_warning_when_broadcast_fails(
         await progress_service.notify_progress()
 
     mock_connection_manager.broadcast_json.assert_not_awaited()
-    assert "[PROGRESS SERVICE] Failed to broadcast job progress: Redis timeout" in caplog.messages
+    assert (
+        "[PROGRESS SERVICE] Failed to broadcast job progress: Redis timeout"
+        in caplog.messages
+    )

@@ -18,7 +18,7 @@ from src.persistence.engine.redis.redis_factory.redis_factory import (
 
 
 def test_create_json_engine_initializes_resp3_client(
-        mocker, redis_driver_factory
+    mocker, redis_driver_factory
 ) -> None:
     """Nominal: instantiates JsonCacheClient with an initialized RESP3 driver (vector_capability=False)."""
     mocker.patch(
@@ -35,7 +35,7 @@ def test_create_json_engine_initializes_resp3_client(
 
 
 def test_create_vector_search_engine_nominal(
-        mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
+    mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
 ) -> None:
     """Nominal: instantiates VectorCacheClient with RESP2 driver and synchronizes lifespan catalog."""
     mocker.patch(
@@ -59,7 +59,7 @@ def test_create_vector_search_engine_nominal(
 
 
 def test_create_vector_search_engine_closes_driver_on_catalog_failure(
-        mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
+    mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
 ) -> None:
     """Rollback: closes driver connection pool and re-raises if catalog synchronization fails."""
     mocker.patch(
@@ -86,7 +86,7 @@ def test_create_vector_search_engine_closes_driver_on_catalog_failure(
 
 
 def test_create_vector_ingestion_engine_nominal(
-        mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
+    mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
 ) -> None:
     """Nominal: instantiates IngestionCacheClient with RESP2 driver and initializes search index."""
     mocker.patch(
@@ -112,7 +112,7 @@ def test_create_vector_ingestion_engine_nominal(
 
 
 def test_create_vector_ingestion_engine_closes_driver_on_index_init_failure(
-        mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
+    mocker, redis_driver_factory, mock_redis_vl_search_index: MagicMock
 ) -> None:
     """Rollback: closes driver connection pool and re-raises if search index creation fails."""
     mocker.patch(
@@ -140,7 +140,7 @@ def test_create_vector_ingestion_engine_closes_driver_on_index_init_failure(
 
 
 def test_create_queue_engine_initializes_resp3_client(
-        mocker, redis_driver_factory
+    mocker, redis_driver_factory
 ) -> None:
     """Nominal: instantiates RedisQueueClient with an initialized RESP3 driver (vector_capability=False)."""
     mocker.patch(

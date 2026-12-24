@@ -12,12 +12,12 @@ from src.data_pipeline.pipelines.stix_pipeline import StixPipeline
 @patch("src.data_pipeline.pipelines.stix_pipeline.StixExtractor")
 @patch("src.data_pipeline.pipelines.stix_pipeline.StixCompiler")
 def test_stix_pipeline_stream_chunking_boundaries_and_tail_flush(
-        mock_compiler_cls,
-        mock_extractor_cls,
-        mock_filter_cls,
-        mock_file_context,
-        mock_infra,
-        stix_mock_stream,
+    mock_compiler_cls,
+    mock_extractor_cls,
+    mock_filter_cls,
+    mock_file_context,
+    mock_infra,
+    stix_mock_stream,
 ):
     """
     GIVEN a STIX stream of 5 objects and a configuration of batch_size=2
@@ -120,7 +120,7 @@ def test_stix_pipeline_stream_chunking_boundaries_and_tail_flush(
 # TEST NOMINAL CONDITIONS
 # ============================================================================
 def test_stix_pipeline_nominal_ingestion_flow(
-        mock_file_context, mock_infra, stix_mock_stream
+    mock_file_context, mock_infra, stix_mock_stream
 ):
     """
     GIVEN a valid STIX bundle file with 5 objects (2 valid techniques, 3 invalid/legacy items)
@@ -182,7 +182,7 @@ def test_stix_pipeline_nominal_ingestion_flow(
 @patch("src.data_pipeline.pipelines.stix_pipeline.StixFilter")
 @patch("src.data_pipeline.pipelines.stix_pipeline.StixExtractor")
 def test_stix_pipeline_obeys_delta_cache_eviction_and_increments_counters(
-        mock_extractor_cls, mock_filter_cls, mock_file_context, mock_infra, stix_mock_stream
+    mock_extractor_cls, mock_filter_cls, mock_file_context, mock_infra, stix_mock_stream
 ):
     """
     GIVEN a STIX stream of objects where the delta-persistence dictates NO update is needed (_need_upsert returns False)
@@ -236,7 +236,7 @@ def test_stix_pipeline_obeys_delta_cache_eviction_and_increments_counters(
 @patch("src.data_pipeline.pipelines.stix_pipeline.StixFilter")
 @patch("src.data_pipeline.pipelines.stix_pipeline.StixExtractor")
 def test_filter_extract_stix_object_nominal_flow(
-        mock_extractor_cls, mock_filter_cls, mock_file_context, mock_infra
+    mock_extractor_cls, mock_filter_cls, mock_file_context, mock_infra
 ):
     """
     GIVEN a raw valid STIX object dictionary
@@ -272,21 +272,21 @@ def test_filter_extract_stix_object_nominal_flow(
         (False, None, None),
         # Case 2: Filter passes, but Extractor raises ValueError -> returns None, debug log captured via caplog
         (
-                True,
-                ValueError("Missing context schema keys"),
-                "Evicting malformed STIX object because: Missing context schema keys",
+            True,
+            ValueError("Missing context schema keys"),
+            "Evicting malformed STIX object because: Missing context schema keys",
         ),
     ],
 )
 def test_filter_extract_stix_object_eviction_scenarios(
-        mock_extractor_cls,
-        mock_filter_cls,
-        mock_file_context,
-        mock_infra,
-        caplog,
-        filter_valid,
-        extractor_side_effect,
-        expected_log_msg,
+    mock_extractor_cls,
+    mock_filter_cls,
+    mock_file_context,
+    mock_infra,
+    caplog,
+    filter_valid,
+    extractor_side_effect,
+    expected_log_msg,
 ):
     """
     GIVEN various faulty STIX object boundary scenarios (filter rejection or extractor validation failures)
@@ -329,26 +329,26 @@ def test_filter_extract_stix_object_eviction_scenarios(
     [
         # Case 1: Mitre ID completely missing from remote index -> Upsert required (True)
         (
-                {"T1055": "current_signature_hash"},
-                {"mitre_id": "T1003", "semantic_hash": "some_hash_signature"},
-                True,
+            {"T1055": "current_signature_hash"},
+            {"mitre_id": "T1003", "semantic_hash": "some_hash_signature"},
+            True,
         ),
         # Case 2: Mitre ID exists, but hash signature mutated -> Upsert required (True)
         (
-                {"T1055": "old_signature_hash"},
-                {"mitre_id": "T1055", "semantic_hash": "new_signature_hash"},
-                True,
+            {"T1055": "old_signature_hash"},
+            {"mitre_id": "T1055", "semantic_hash": "new_signature_hash"},
+            True,
         ),
         # Case 3: Mitre ID exists and signature matches perfectly -> Eviction trigger (False)
         (
-                {"T1055": "exact_matching_signature_hash"},
-                {"mitre_id": "T1055", "semantic_hash": "exact_matching_signature_hash"},
-                False,
+            {"T1055": "exact_matching_signature_hash"},
+            {"mitre_id": "T1055", "semantic_hash": "exact_matching_signature_hash"},
+            False,
         ),
     ],
 )
 def test_need_upsert_delta_cache_decision_matrix(
-        mock_file_context, mock_infra, remote_hashes, extracted_data, expected_result
+    mock_file_context, mock_infra, remote_hashes, extracted_data, expected_result
 ):
     """
     GIVEN various remote persistence state mappings and an extracted STIX payload signature
@@ -374,7 +374,7 @@ def test_need_upsert_delta_cache_decision_matrix(
 # TEST PIPELINE ERRORS
 # ============================================================================
 def test_stix_pipeline_aborts_early_when_file_not_found(
-        mock_file_context, mock_infra, caplog
+    mock_file_context, mock_infra, caplog
 ):
     """
     GIVEN a missing target STIX bundle file path
@@ -391,8 +391,7 @@ def test_stix_pipeline_aborts_early_when_file_not_found(
     )
 
     # Act
-    with (caplog.at_level(logging.ERROR),
-          pytest.raises(FileNotFoundError) as exc_info):
+    with caplog.at_level(logging.ERROR), pytest.raises(FileNotFoundError) as exc_info:
         pipeline.run()
 
     # Assert
@@ -408,7 +407,7 @@ def test_stix_pipeline_aborts_early_when_file_not_found(
 
 
 def test_stix_pipeline_isolates_and_logs_critical_batch_ingestion_failures(
-        mock_file_context, mock_infra, stix_mock_stream, caplog
+    mock_file_context, mock_infra, stix_mock_stream, caplog
 ):
     """
     GIVEN an operational pipeline that hits a critical database crash during a bulk upsert
@@ -429,10 +428,11 @@ def test_stix_pipeline_isolates_and_logs_critical_batch_ingestion_failures(
     )
 
     # Act & Assert
-    with (caplog.at_level(logging.ERROR),
-          patch("builtins.open", mock_open()),
-          pytest.raises(RuntimeError) as exc_info,
-          ):
+    with (
+        caplog.at_level(logging.ERROR),
+        patch("builtins.open", mock_open()),
+        pytest.raises(RuntimeError) as exc_info,
+    ):
         # The pipeline must re-raise the batch error to prevent silent data loss corruption
         pipeline.run()
 

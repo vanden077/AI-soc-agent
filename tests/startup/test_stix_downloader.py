@@ -14,8 +14,8 @@ class _FakeHTTPResponse(BytesIO):
 
 
 def test_download_stix_file_skips_when_already_exists(
-        mock_settings: Settings,
-        tmp_path: Path,
+    mock_settings: Settings,
+    tmp_path: Path,
 ) -> None:
     """Should skip download if the destination file already exists."""
     existing_file = tmp_path / "enterprise-attack.json"
@@ -30,8 +30,8 @@ def test_download_stix_file_skips_when_already_exists(
 
 
 def test_download_stix_file_downloads_atomically(
-        mock_settings: Settings,
-        tmp_path: Path,
+    mock_settings: Settings,
+    tmp_path: Path,
 ) -> None:
     """Should create parent directories, stream chunks, set permissions, and atomically move the file."""
     target_file = tmp_path / "nested" / "dir" / "enterprise-attack.json"
@@ -39,9 +39,9 @@ def test_download_stix_file_downloads_atomically(
     payload = b"A" * 70_000 + b"B" * 10_000
 
     with patch.object(
-            urllib.request,
-            "urlopen",
-            return_value=_FakeHTTPResponse(payload),
+        urllib.request,
+        "urlopen",
+        return_value=_FakeHTTPResponse(payload),
     ) as mock_urlopen:
         download_stix_file(settings, timeout=15.0)
 
@@ -53,8 +53,8 @@ def test_download_stix_file_downloads_atomically(
 
 
 def test_download_stix_file_cleans_up_temp_file_on_error(
-        mock_settings: Settings,
-        tmp_path: Path,
+    mock_settings: Settings,
+    tmp_path: Path,
 ) -> None:
     """Should remove the temporary file and re-raise if download fails."""
     target_file = tmp_path / "enterprise-attack.json"
