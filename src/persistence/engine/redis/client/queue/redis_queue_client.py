@@ -34,9 +34,15 @@ class RedisQueueClient(IQueueEngine):
         """Create the pending stream and its consumer group idempotently at startup."""
         client = self._driver.redis_client
         if client.exists(self._pending_key):
-            existing_groups = cast(list[dict[Any, Any]], client.xinfo_groups(self._pending_key))
-            if any(group.get("name") == self._consumer_group for group in existing_groups):
-                logger.info(f"Consumer group '{self._consumer_group}' already exists on '{self._pending_key}'.")
+            existing_groups = cast(
+                list[dict[Any, Any]], client.xinfo_groups(self._pending_key)
+            )
+            if any(
+                group.get("name") == self._consumer_group for group in existing_groups
+            ):
+                logger.info(
+                    f"Consumer group '{self._consumer_group}' already exists on '{self._pending_key}'."
+                )
                 return
 
         client.xgroup_create(
@@ -45,7 +51,9 @@ class RedisQueueClient(IQueueEngine):
             id="0",
             mkstream=True,
         )
-        logger.info(f"Created consumer group '{self._consumer_group}' on '{self._pending_key}'.")
+        logger.info(
+            f"Created consumer group '{self._consumer_group}' on '{self._pending_key}'."
+        )
 
     def enqueue(self, job_id: str) -> int:
         """Append a job ID to the pending stream and return the updated queue size."""
@@ -53,8 +61,8 @@ class RedisQueueClient(IQueueEngine):
             pipe = self._driver.redis_client.pipeline(transaction=False)
             pipe.xadd(name=self._pending_key, fields={"job_id": job_id})
             pipe.xlen(self._pending_key)
-            _, length = pipe.execute()
-            return int(length)
+            results = pipe.execute()
+            return int(results[1]) if len(results) > 1 else 0
         except Exception as err:
             logger.error(f"Queue client error while enqueuing job '{job_id}': {err}")
             raise
@@ -76,7 +84,9 @@ class RedisQueueClient(IQueueEngine):
             self._inflight[job_id] = msg_id
             return job_id
         except Exception as err:
-            logger.error(f"Queue client error while dequeuing from '{self._pending_key}': {err}")
+            logger.error(
+                f"Queue client error while dequeuing from '{self._pending_key}': {err}"
+            )
             raise
 
     def mark_done(self, job_id: str) -> int:
@@ -85,7 +95,9 @@ class RedisQueueClient(IQueueEngine):
             self._acknowledge_pending(job_id)
             return self._record_done(job_id)
         except Exception as err:
-            logger.error(f"Queue client error while marking job '{job_id}' as done: {err}")
+            logger.error(
+                f"Queue client error while marking job '{job_id}' as done: {err}"
+            )
             raise
 
     def pending_size(self) -> int:
@@ -97,7 +109,9 @@ class RedisQueueClient(IQueueEngine):
             )
             for group in groups:
                 if group.get("name") == self._consumer_group:
-                    return int(group.get("lag", 0))
+                    lag = group.get("lag")
+                    # redis return -1 if stream is empty or if lag is unknown
+                    return max(0, int(lag)) if lag is not None else 0
             return 0
         except Exception as err:
             logger.error(f"Queue client error while reading pending size: {err}")
@@ -107,12 +121,12 @@ class RedisQueueClient(IQueueEngine):
         """Return all pending job keys in FIFO order."""
         try:
             raw_entries = self._driver.redis_client.xrange(
-                self._pending_key,
-                min="-",
-                max="+"
+                self._pending_key, min="-", max="+"
             )
             entries = cast(list[tuple[Any, dict[Any, Any]]], raw_entries)
-            return [str(fields["job_id"]) for _, fields in entries if "job_id" in fields]
+            return [
+                str(fields["job_id"]) for _, fields in entries if "job_id" in fields
+            ]
         except Exception as err:
             logger.error(f"Queue client error while listing pending jobs: {err}")
             raise
@@ -127,7 +141,7 @@ class RedisQueueClient(IQueueEngine):
             raise
 
     def _extract_first_entry(self, response: Any) -> tuple[str, str] | None:
-        """Parse the first (msg_id, job_id) pair from a RESP3 XREADGROUP response."""
+        """Parse the first (msg_id, job_id) pair from a XREADGROUP response."""
         if not response or self._pending_key not in response:
             return None
 
@@ -156,8 +170,8 @@ class RedisQueueClient(IQueueEngine):
         pipe.lpush(self._done_key, job_id)
         pipe.ltrim(self._done_key, 0, self._max_done_history - 1)
         pipe.llen(self._done_key)
-        _, _, count = pipe.execute()
-        return int(count)
+        results = pipe.execute()
+        return int(results[2]) if len(results) > 2 else 0
 
     def health(self) -> bool:
         """Checks whether the underlying queue broker connection is healthy."""

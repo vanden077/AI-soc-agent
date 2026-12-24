@@ -30,7 +30,7 @@ def mock_factory(mocker) -> MagicMock:
 
 
 def test_init_resolves_registered_provider_and_instantiates_factory(
-        mock_factory: MagicMock,
+    mock_factory: MagicMock,
 ) -> None:
     """Nominal: resolves a valid provider from _FACTORY_REGISTRY via importlib."""
     manager = PersistenceManager(provider=PersistenceProvider.REDIS.value)
@@ -41,7 +41,7 @@ def test_init_resolves_registered_provider_and_instantiates_factory(
 def test_init_raises_value_error_on_unsupported_provider() -> None:
     """Error: unknown provider string raises ValueError listing available providers."""
     with pytest.raises(
-            ValueError, match="Persistence provider 'unknown_db' not supported"
+        ValueError, match="Persistence provider 'unknown_db' not supported"
     ):
         PersistenceManager(provider="unknown_db")
 
@@ -51,15 +51,15 @@ def test_init_raises_not_implemented_error_when_provider_unregistered(mocker) ->
     mocker.patch.dict(PersistenceManager._FACTORY_REGISTRY, {}, clear=True)
 
     with pytest.raises(
-            NotImplementedError,
-            match="is listed but not yet implemented",
+        NotImplementedError,
+        match="is listed but not yet implemented",
     ):
         PersistenceManager(provider=PersistenceProvider.REDIS.value)
 
 
 def test_create_json_engine_delegates_to_factory(
-        mock_factory: MagicMock,
-        mocker,
+    mock_factory: MagicMock,
+    mocker,
 ) -> None:
     """Delegation: forwards connection kwargs to factory.create_json_engine."""
     expected_engine = mocker.MagicMock(spec=IJsonStorageEngine)
@@ -75,8 +75,8 @@ def test_create_json_engine_delegates_to_factory(
 
 
 def test_create_vector_search_engine_delegates_to_factory(
-        mock_factory: MagicMock,
-        mocker,
+    mock_factory: MagicMock,
+    mocker,
 ) -> None:
     """Delegation: forwards index_path and connection kwargs to factory.create_vector_search_engine."""
     expected_engine = mocker.MagicMock(spec=IVectorSearchEngine)
@@ -98,8 +98,8 @@ def test_create_vector_search_engine_delegates_to_factory(
 
 
 def test_create_vector_ingestion_engine_delegates_to_factory(
-        mock_factory: MagicMock,
-        mocker,
+    mock_factory: MagicMock,
+    mocker,
 ) -> None:
     """Delegation: forwards ingestion arguments and connection kwargs to factory.create_vector_ingestion_engine."""
     expected_engine = mocker.MagicMock(spec=IVectorIngestionEngine)
@@ -125,8 +125,8 @@ def test_create_vector_ingestion_engine_delegates_to_factory(
 
 
 def test_create_queue_engine_delegates_to_factory(
-        mock_factory: MagicMock,
-        mocker,
+    mock_factory: MagicMock,
+    mocker,
 ) -> None:
     """Delegation: forwards queue arguments and connection kwargs to factory.create_queue_engine."""
     expected_engine = mocker.MagicMock(spec=IQueueEngine)

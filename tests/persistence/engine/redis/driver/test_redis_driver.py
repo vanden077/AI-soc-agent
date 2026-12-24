@@ -38,15 +38,15 @@ def test_getting_client_raise_if_no_pool(redis_driver_factory):
     driver = redis_driver_factory()
 
     with pytest.raises(
-            RuntimeError,
-            match="Critical: pool connexion is not initialized, "
-                  "please call init_pool before performing Redis operations.",
+        RuntimeError,
+        match="Critical: pool connexion is not initialized, "
+        "please call init_pool before performing Redis operations.",
     ):
         _ = driver.redis_client
 
 
 def test_init_pool_preserves_same_client_instance(
-        mock_redis_driver, redis_driver_factory
+    mock_redis_driver, redis_driver_factory
 ):
     """Should preserve the exact same internal client instance if init_pool is called multiple times."""
     driver = redis_driver_factory()
@@ -72,7 +72,7 @@ def test_close_disables_cache_operations(redis_driver_factory):
 
     # Check the connection pool state
     assert (
-            driver.redis_client.connection_pool.pid is not None
+        driver.redis_client.connection_pool.pid is not None
     )  # Pool is still bound to the PID
     # Check that no active connections are remaining
     assert len(driver.redis_client.connection_pool._available_connections) == 0
@@ -98,8 +98,8 @@ def test_health_check_exception(redis_driver_factory, caplog):
 
     assert driver.health() is False
     assert (
-            "Error something went wrong, cant ping Cache server: Redis AUTH failed or Network timeout."
-            in caplog.messages
+        "Error something went wrong, cant ping Cache server: Redis AUTH failed or Network timeout."
+        in caplog.messages
     )
 
 
@@ -206,7 +206,7 @@ def test_list_keys_exception(redis_driver_factory, mocker, caplog):
 
 ####### SPECIFIC PART FOR VECTORS #######
 def test_init_search_index_lifecycle_success(
-        redis_driver_factory, mock_redis_vl_search_index
+    redis_driver_factory, mock_redis_vl_search_index
 ):
     """Should successfully bind a valid SearchIndex instance to the driver."""
     driver = redis_driver_factory(decode_responses=False, vector_capability=True)
@@ -221,8 +221,8 @@ def test_init_search_index_with_non_vector_client_raises(redis_driver_factory):
     driver.init_pool()
 
     with pytest.raises(
-            RuntimeError,
-            match="Critical: This persistence client instance was initialized without vector capabilities.",
+        RuntimeError,
+        match="Critical: This persistence client instance was initialized without vector capabilities.",
     ):
         driver.init_search_index("mitre_attack_v1")
 
@@ -236,21 +236,21 @@ def test_init_search_index_with_non_vector_client_raises(redis_driver_factory):
     ],
 )
 def test_init_search_index_raises_value_error_on_none(
-        redis_driver_factory, schema_path
+    redis_driver_factory, schema_path
 ):
     """Should strictly raise a ValueError if the injected search index is None or empty."""
     driver = redis_driver_factory(decode_responses=False, vector_capability=True)
     driver.init_pool()
 
     with pytest.raises(
-            ValueError,
-            match="Critical: path to RediVL index schema cannot be None or empty.",
+        ValueError,
+        match="Critical: path to RediVL index schema cannot be None or empty.",
     ):
         driver.init_search_index(schema_path)
 
 
 def test_init_search_index_skips_creation_when_already_exists(
-        redis_driver_factory, mock_redis_vl_search_index
+    redis_driver_factory, mock_redis_vl_search_index
 ):
     """Should bind existing SearchIndex without calling create() when index already exists."""
     mock_redis_vl_search_index.exists.return_value = True
@@ -272,14 +272,14 @@ def test_init_search_index_skips_creation_when_already_exists(
     ],
 )
 def test_init_search_index_crash_on_creating_schema_from_yaml(
-        redis_driver_factory, exceptions, caplog
+    redis_driver_factory, exceptions, caplog
 ):
     """Should raise ValueError, TypeError, or RuntimeError if SearchIndex.from_yaml crashes."""
     driver = redis_driver_factory(decode_responses=False, vector_capability=True)
     driver.init_pool()
 
     with patch(
-            "src.persistence.engine.redis.driver.redis_driver.SearchIndex"
+        "src.persistence.engine.redis.driver.redis_driver.SearchIndex"
     ) as mock_search_index_cls:
         mock_search_index_cls.from_yaml.side_effect = exceptions(
             "error message from RedisVL"
@@ -288,13 +288,13 @@ def test_init_search_index_crash_on_creating_schema_from_yaml(
         with pytest.raises(exceptions):
             driver.init_search_index("mitre_attack_v1")
         assert (
-                "Error while creating search index from mitre_attack_v1: error message from RedisVL"
-                in caplog.messages
+            "Error while creating search index from mitre_attack_v1: error message from RedisVL"
+            in caplog.messages
         )
 
 
 def test_get_index_metadata_fields_extraction_success(
-        redis_driver_factory, mock_redis_vl_search_index
+    redis_driver_factory, mock_redis_vl_search_index
 ):
     """Should correctly extract non-vector metadata return fields from the index schema."""
     driver = redis_driver_factory(decode_responses=False, vector_capability=True)
@@ -313,8 +313,8 @@ def test_get_index_metadata_fields_raise_because_invalid_client(redis_driver_fac
     driver.init_pool()
 
     with pytest.raises(
-            RuntimeError,
-            match="This persistence client instance was initialized without vector capabilities.",
+        RuntimeError,
+        match="This persistence client instance was initialized without vector capabilities.",
     ):
         driver.get_index_metadata_fields()
 
@@ -325,13 +325,13 @@ def test_get_index_metadata_fields_raise_because_not_loaded(redis_driver_factory
     driver.init_pool()
 
     with pytest.raises(
-            RuntimeError, match="Search index has not been loaded into the driver yet."
+        RuntimeError, match="Search index has not been loaded into the driver yet."
     ):
         driver.get_index_metadata_fields()
 
 
 def test_get_index_vector_fields_catalog_success(
-        redis_driver_factory, mock_redis_vl_search_index
+    redis_driver_factory, mock_redis_vl_search_index
 ):
     """
     Normal process, everything is ok, function should return a dict of VectorFieldSpecs.
@@ -363,7 +363,7 @@ def test_get_index_vector_fields_catalog_success(
 
 
 def test_get_index_vector_fields_catalog_fallback_source_path(
-        redis_driver_factory, mock_redis_vl_search_index
+    redis_driver_factory, mock_redis_vl_search_index
 ):
     """Should fall back to field_name as source_path when explicit path is omitted in schema."""
     mock_redis_vl_search_index.schema.model_dump.return_value = {
@@ -388,7 +388,7 @@ def test_get_index_vector_fields_catalog_fallback_source_path(
 
 
 def test_get_index_vector_fields_catalog_fail_no_vectors(
-        redis_driver_factory, mock_redis_vl_search_index
+    redis_driver_factory, mock_redis_vl_search_index
 ):
     """
     Check driver raises exception if schema does not contain any vectors.
@@ -405,9 +405,9 @@ def test_get_index_vector_fields_catalog_fail_no_vectors(
     driver.init_search_index("mitre_attack_v1")
 
     with pytest.raises(
-            ValueError,
-            match="Invalid index configuration: No explicit vector field detected. "
-                  "Please check the index YAML file; it must contain at least one vector field.",
+        ValueError,
+        match="Invalid index configuration: No explicit vector field detected. "
+        "Please check the index YAML file; it must contain at least one vector field.",
     ):
         driver.get_index_vector_fields_catalog()
 
@@ -420,10 +420,10 @@ def test_get_index_vector_fields_catalog_fail_no_vectors(
     ],
 )
 def test_get_index_prefix_formatting(
-        redis_driver_factory,
-        mock_redis_vl_search_index,
-        yaml_prefix,
-        expected_clean_prefix,
+    redis_driver_factory,
+    mock_redis_vl_search_index,
+    yaml_prefix,
+    expected_clean_prefix,
 ):
     """Should guarantee that the returned index prefix always terminates with a structural colon."""
     driver = redis_driver_factory(decode_responses=False, vector_capability=True)
