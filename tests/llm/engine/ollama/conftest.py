@@ -3,8 +3,10 @@ from typing import Any
 from unittest.mock import MagicMock, patch
 
 import pytest
+
+from src.llm.engine.ollama.ollama_engine import OllamaEngine
 from src.constants import Settings
-from src.llm.engine import OllamaEngine
+
 
 
 @pytest.fixture

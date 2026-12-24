@@ -11,7 +11,8 @@ class EmbeddingManager:
     """
 
     _ENGINE_REGISTRY: ClassVar[dict[EmbeddingProvider, str]] = {
-        EmbeddingProvider.HUGGINGFACE: "src.embedding.engine.huggingface.huggingface_engine.HuggingFaceEngine",
+        #EmbeddingProvider.HUGGINGFACE: "src.embedding.engine.huggingface.huggingface_engine.HuggingFaceEngine",
+        EmbeddingProvider.FASTEMBED: "src.embedding.engine.fastembed.fastembed_engine.FastEmbedEngine",
     }
 
     def __init__(self, provider: str, model_name: str) -> None:

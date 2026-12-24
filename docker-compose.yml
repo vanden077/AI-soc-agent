@@ -42,8 +42,8 @@ services:
       REDIS_QUEUE_MAX_DONE_HISTORY: 100
       REDIS_JOBS_TTL: 3600
       WORKER_POLL_INTERVAL: 0.5
-      EMBEDDING_ENGINE: "huggingface"
-      EMBEDDING_MODEL_NAME: "all-MiniLM-L6-v2"
+      EMBEDDING_ENGINE: "fastembed"
+      EMBEDDING_MODEL_NAME: "sentence-transformers/all-MiniLM-L6-v2"
       EMBEDDING_DIMENSION: 384
       LLM_ENGINE: "ollama"
       LLM_MODEL: *llm-model
