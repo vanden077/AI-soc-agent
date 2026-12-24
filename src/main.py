@@ -96,6 +96,7 @@ async def lifespan(ai_soc_agent: FastAPI):
         json_cache: IJsonStorageEngine = init_json_pool(settings=settings)
         vector_cache: IVectorSearchEngine = init_vector_pool(settings=settings)
         queue_cache: IQueueEngine = init_queue_pool(settings=settings)
+        queue_cache.initialize()
 
         # ==============================================================================
         # PHASE 6: Initialize LLM engine, and push its instance into context
