@@ -2,7 +2,6 @@ import asyncio
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-
 from src.api.schemas import (
     AnalysisJobRecord,
     AvailablePlatforms,
@@ -15,7 +14,7 @@ from src.worker import AnalysisWorker
 
 
 def _build_worker(
-        progress_service: JobProgressService | None = None,
+    progress_service: JobProgressService | None = None,
 ) -> tuple[AnalysisWorker, MagicMock, MagicMock, MagicMock, MagicMock, MagicMock]:
     """Helper constructing an AnalysisWorker with isolated engine mocks."""
     json_engine = MagicMock()
@@ -35,7 +34,14 @@ def _build_worker(
         poll_interval=0.01,
         progress_service=progress_service,
     )
-    return worker, json_engine, queue_engine, llm_engine, embedding_engine, vector_engine
+    return (
+        worker,
+        json_engine,
+        queue_engine,
+        llm_engine,
+        embedding_engine,
+        vector_engine,
+    )
 
 
 async def test_process_next_job_returns_false_when_queue_empty() -> None:
@@ -126,7 +132,7 @@ async def test_process_next_job_nominal_completes_and_marks_done(mocker) -> None
 
 
 async def test_process_next_job_marks_failed_and_done_when_workflow_crashes(
-        mocker,
+    mocker,
 ) -> None:
     """Failure branch: records FAILED status with opaque error message and moves job to done."""
     worker, json_engine, queue_engine, *_ = _build_worker()

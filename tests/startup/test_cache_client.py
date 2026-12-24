@@ -12,9 +12,9 @@ from src.startup.cache_client import init_json_pool, init_queue_pool, init_vecto
 
 
 def test_init_json_pool_nominal_creates_isolated_json_engine(
-        mocker,
-        mock_settings: Settings,
-        caplog,
+    mocker,
+    mock_settings: Settings,
+    caplog,
 ) -> None:
     """Nominal: instantiates PersistenceManager and delegates to create_json_engine with decode_responses=True."""
     with caplog.at_level(logging.INFO):
@@ -43,9 +43,9 @@ def test_init_json_pool_nominal_creates_isolated_json_engine(
 
 
 def test_init_json_pool_logs_and_reraises_on_exception(
-        mocker,
-        mock_settings: Settings,
-        caplog,
+    mocker,
+    mock_settings: Settings,
+    caplog,
 ) -> None:
     """Error: logs host, port, db, and root cause before re-raising exception."""
     with caplog.at_level(logging.ERROR):
@@ -58,17 +58,17 @@ def test_init_json_pool_logs_and_reraises_on_exception(
             init_json_pool(settings=mock_settings)
 
         assert (
-                "[JSON POOL STARTUP] Creating persistence client specialized in JSON documents, "
-                f"on {mock_settings.REDIS_HOST}:{mock_settings.REDIS_PORT}, "
-                f"db: {mock_settings.REDIS_JSON_POOL_DB_ID}, "
-                "failed because: Connection refused" in caplog.text
+            "[JSON POOL STARTUP] Creating persistence client specialized in JSON documents, "
+            f"on {mock_settings.REDIS_HOST}:{mock_settings.REDIS_PORT}, "
+            f"db: {mock_settings.REDIS_JSON_POOL_DB_ID}, "
+            "failed because: Connection refused" in caplog.text
         )
 
 
 def test_init_vector_pool_nominal_creates_isolated_vector_search_engine(
-        mocker,
-        mock_settings: Settings,
-        caplog,
+    mocker,
+    mock_settings: Settings,
+    caplog,
 ) -> None:
     """Nominal: instantiates PersistenceManager and delegates to create_vector_search_engine with decode_responses=False."""
     with caplog.at_level(logging.INFO):
@@ -100,9 +100,9 @@ def test_init_vector_pool_nominal_creates_isolated_vector_search_engine(
 
 
 def test_init_vector_pool_logs_and_reraises_on_exception(
-        mocker,
-        mock_settings: Settings,
-        caplog,
+    mocker,
+    mock_settings: Settings,
+    caplog,
 ) -> None:
     """Error: logs host, port, db, and root cause before re-raising exception."""
     with caplog.at_level(logging.ERROR):
@@ -115,17 +115,17 @@ def test_init_vector_pool_logs_and_reraises_on_exception(
             init_vector_pool(settings=mock_settings)
 
         assert (
-                "[VECTOR POOL STARTUP] Creating persistence client specialized in VECTOR documents, "
-                f"on {mock_settings.REDIS_HOST}:{mock_settings.REDIS_PORT}, "
-                f"db: {mock_settings.REDIS_VECTOR_POOL_DB_ID} "
-                "failed because: Missing index" in caplog.text
+            "[VECTOR POOL STARTUP] Creating persistence client specialized in VECTOR documents, "
+            f"on {mock_settings.REDIS_HOST}:{mock_settings.REDIS_PORT}, "
+            f"db: {mock_settings.REDIS_VECTOR_POOL_DB_ID} "
+            "failed because: Missing index" in caplog.text
         )
 
 
 def test_init_queue_pool_nominal_creates_isolated_queue_engine(
-        mocker,
-        mock_settings: Settings,
-        caplog,
+    mocker,
+    mock_settings: Settings,
+    caplog,
 ) -> None:
     """Nominal: instantiates PersistenceManager and delegates to create_queue_engine with decode_responses=True."""
     with caplog.at_level(logging.INFO):
@@ -159,9 +159,9 @@ def test_init_queue_pool_nominal_creates_isolated_queue_engine(
 
 
 def test_init_queue_pool_logs_and_reraises_on_exception(
-        mocker,
-        mock_settings: Settings,
-        caplog,
+    mocker,
+    mock_settings: Settings,
+    caplog,
 ) -> None:
     """Error: logs host, port, db, and root cause before re-raising exception."""
     with caplog.at_level(logging.ERROR):
@@ -174,8 +174,8 @@ def test_init_queue_pool_logs_and_reraises_on_exception(
             init_queue_pool(settings=mock_settings)
 
         assert (
-                "[QUEUE POOL STARTUP] Creating persistence client specialized in job queuing, "
-                f"on {mock_settings.REDIS_HOST}:{mock_settings.REDIS_PORT}, "
-                f"db: {mock_settings.REDIS_JSON_POOL_DB_ID}, "
-                "failed because: Queue connection refused" in caplog.text
+            "[QUEUE POOL STARTUP] Creating persistence client specialized in job queuing, "
+            f"on {mock_settings.REDIS_HOST}:{mock_settings.REDIS_PORT}, "
+            f"db: {mock_settings.REDIS_JSON_POOL_DB_ID}, "
+            "failed because: Queue connection refused" in caplog.text
         )

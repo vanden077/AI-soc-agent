@@ -3,7 +3,6 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from fastapi import WebSocketDisconnect
 from fastapi.testclient import TestClient
-
 from src.api.routers.rt_threat_analysis_progress import (
     _READ_ONLY_NOTICE,
     stream_job_progress,
@@ -11,8 +10,8 @@ from src.api.routers.rt_threat_analysis_progress import (
 
 
 def test_stream_job_progress_sends_initial_snapshot_and_read_only_notice(
-        mock_client: TestClient,
-        mock_queue_cache: MagicMock,
+    mock_client: TestClient,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Streams initial snapshot on connect, replies with read-only notice on inbound data, and cleans up."""
     mock_queue_cache.get_done.return_value = ["job:1", "job:2"]

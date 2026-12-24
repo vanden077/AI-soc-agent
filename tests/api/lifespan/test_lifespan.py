@@ -4,7 +4,6 @@ from unittest.mock import MagicMock
 
 import pytest
 from fastapi import FastAPI
-
 from src.api.services import JobProgressService
 from src.api.websocket import WebSocketConnectionManager
 from src.constants import Settings
@@ -17,14 +16,14 @@ def _pending_warmup(*_args: object, **_kwargs: object) -> asyncio.Task[None]:
 
 
 async def test_lifespan_executes_all_helpers_and_closes_resources_on_stop(
-        mocker,
-        lifespan_mocks: SimpleNamespace,
-        mock_settings: Settings,
-        mock_embedding_engine: MagicMock,
-        mock_llm_engine: MagicMock,
-        mock_json_cache: MagicMock,
-        mock_vector_cache: MagicMock,
-        mock_queue_cache: MagicMock,
+    mocker,
+    lifespan_mocks: SimpleNamespace,
+    mock_settings: Settings,
+    mock_embedding_engine: MagicMock,
+    mock_llm_engine: MagicMock,
+    mock_json_cache: MagicMock,
+    mock_vector_cache: MagicMock,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Nominal: executes startup sequence, yields context including WS/progress, and closes pools on shutdown."""
     prod_settings = mock_settings.model_copy(update={"ENV": "production"})
@@ -39,8 +38,12 @@ async def test_lifespan_executes_all_helpers_and_closes_resources_on_stop(
     async with lifespan(test_app) as context:
         lifespan_mocks.load_env_vars.assert_called_once()
         lifespan_mocks.configure_dev_helpers.assert_not_called()
-        lifespan_mocks.init_embedding_engine.assert_called_once_with(settings=prod_settings)
-        lifespan_mocks.download_stix_file.assert_called_once_with(settings=prod_settings)
+        lifespan_mocks.init_embedding_engine.assert_called_once_with(
+            settings=prod_settings
+        )
+        lifespan_mocks.download_stix_file.assert_called_once_with(
+            settings=prod_settings
+        )
         lifespan_mocks.run_pipeline.assert_called_once_with(
             settings=prod_settings,
             embedding_engine=mock_embedding_engine,
@@ -84,7 +87,7 @@ async def test_lifespan_executes_all_helpers_and_closes_resources_on_stop(
 
 
 async def test_lifespan_cancels_in_flight_warmup_task_on_shutdown(
-        lifespan_mocks: SimpleNamespace,
+    lifespan_mocks: SimpleNamespace,
 ) -> None:
     """Shutdown cleanup: cancels any still-running background warmup task in finally."""
     lifespan_mocks.warmup_llm_background.side_effect = _pending_warmup
@@ -95,7 +98,7 @@ async def test_lifespan_cancels_in_flight_warmup_task_on_shutdown(
 
 
 async def test_lifespan_configures_dev_helpers_in_development_mode(
-        lifespan_mocks: SimpleNamespace,
+    lifespan_mocks: SimpleNamespace,
 ) -> None:
     """Branch ENV == 'development': registers dev redirect helpers on the FastAPI app."""
     test_app = FastAPI()
@@ -105,9 +108,9 @@ async def test_lifespan_configures_dev_helpers_in_development_mode(
 
 
 async def test_lifespan_gracefully_releases_acquired_resources_on_mid_flight_crash(
-        mocker,
-        lifespan_mocks: SimpleNamespace,
-        mock_json_cache: MagicMock,
+    mocker,
+    lifespan_mocks: SimpleNamespace,
+    mock_json_cache: MagicMock,
 ) -> None:
     """Cleanup: closes json_cache if init_vector_pool crashes mid-flight."""
     mocker.patch(
@@ -123,8 +126,8 @@ async def test_lifespan_gracefully_releases_acquired_resources_on_mid_flight_cra
 
 
 async def test_lifespan_skips_close_when_first_pool_fails(
-        mocker,
-        lifespan_mocks: SimpleNamespace,
+    mocker,
+    lifespan_mocks: SimpleNamespace,
 ) -> None:
     """Branch json_cache is None: safely exits finally block without calling close()."""
     mocker.patch("src.main.init_json_pool", side_effect=RuntimeError("JSON pool crash"))
@@ -136,10 +139,10 @@ async def test_lifespan_skips_close_when_first_pool_fails(
 
 
 async def test_lifespan_gracefully_releases_json_and_vector_on_queue_pool_crash(
-        mocker,
-        lifespan_mocks: SimpleNamespace,
-        mock_json_cache: MagicMock,
-        mock_vector_cache: MagicMock,
+    mocker,
+    lifespan_mocks: SimpleNamespace,
+    mock_json_cache: MagicMock,
+    mock_vector_cache: MagicMock,
 ) -> None:
     """Cleanup: closes json_cache and vector_cache if init_queue_pool crashes mid-flight."""
     mocker.patch(

@@ -9,7 +9,7 @@ class DummyLlmEngine(ILlmEngine[MagicMock]):
     """Backend-agnostic stub implementing ILlmEngine for manager contract testing."""
 
     def __init__(
-            self, base_url: str, model_name: str, temperature: float = 0.0
+        self, base_url: str, model_name: str, temperature: float = 0.0
     ) -> None:
         self._base_url = base_url
         self._model_name = model_name
@@ -20,7 +20,7 @@ class DummyLlmEngine(ILlmEngine[MagicMock]):
         return MagicMock()
 
     def analyze_event[T: BaseModel](
-            self, prompt: list[tuple[str, str]], response_schema: type[T]
+        self, prompt: list[tuple[str, str]], response_schema: type[T]
     ) -> T:
         raise NotImplementedError
 

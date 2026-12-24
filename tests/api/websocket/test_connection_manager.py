@@ -1,7 +1,6 @@
 from unittest.mock import AsyncMock
 
 import pytest
-
 from src.api.websocket import WebSocketConnectionManager
 
 

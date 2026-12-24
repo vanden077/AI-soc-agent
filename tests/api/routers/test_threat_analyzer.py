@@ -3,7 +3,6 @@ from unittest.mock import AsyncMock, MagicMock
 
 from fastapi import HTTPException, status
 from fastapi.testclient import TestClient
-
 from src.api.schemas import (
     AnalysisQueuedResponse,
     AvailablePlatforms,
@@ -14,12 +13,12 @@ from src.constants import Settings
 
 
 def test_ingest_and_process_log_nominal_returns_202_and_queued_response(
-        mocker,
-        mock_client: TestClient,
-        mock_settings: Settings,
-        mock_json_cache: MagicMock,
-        mock_queue_cache: MagicMock,
-        caplog,
+    mocker,
+    mock_client: TestClient,
+    mock_settings: Settings,
+    mock_json_cache: MagicMock,
+    mock_queue_cache: MagicMock,
+    caplog,
 ) -> None:
     """Nominal: extracts engines/settings from request.state, normalizes platform, and notifies progress."""
     with caplog.at_level(logging.INFO):
@@ -63,14 +62,14 @@ def test_ingest_and_process_log_nominal_returns_202_and_queued_response(
         mock_notify.assert_awaited_once()
         assert response.json() == expected_response.model_dump(mode="json")
         assert (
-                "[THREAT ROUTER] Received ingress log request for platform: 'windows'"
-                in caplog.text
+            "[THREAT ROUTER] Received ingress log request for platform: 'windows'"
+            in caplog.text
         )
 
 
 def test_ingest_and_process_log_propagates_429_when_queue_is_full(
-        mocker,
-        mock_client: TestClient,
+    mocker,
+    mock_client: TestClient,
 ) -> None:
     """Backpressure: returns HTTP 429 when AnalysisQueueService rejects due to full queue."""
     mock_service_cls = mocker.patch(
@@ -93,8 +92,8 @@ def test_ingest_and_process_log_propagates_429_when_queue_is_full(
 
 
 def test_ingest_and_process_log_propagates_500_when_queue_service_fails(
-        mocker,
-        mock_client: TestClient,
+    mocker,
+    mock_client: TestClient,
 ) -> None:
     """Error propagation: returns HTTP 500 when AnalysisQueueService raises HTTPException."""
     mock_service_cls = mocker.patch(
@@ -116,7 +115,7 @@ def test_ingest_and_process_log_propagates_500_when_queue_service_fails(
 
 
 def test_ingest_and_process_log_returns_422_on_invalid_payload(
-        mock_client: TestClient,
+    mock_client: TestClient,
 ) -> None:
     """Validation boundary: rejects unknown platform with HTTP 422 Unprocessable Entity."""
     response = mock_client.post(

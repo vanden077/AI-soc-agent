@@ -3,7 +3,6 @@ from uuid import UUID
 
 import pytest
 from fastapi import HTTPException, status
-
 from src.api.schemas import (
     AnalysisJobRecord,
     AvailablePlatforms,
@@ -17,8 +16,8 @@ JOB_KEY_PREFIX = "job:"
 
 @pytest.fixture
 def queue_service(
-        mock_json_cache: MagicMock,
-        mock_queue_cache: MagicMock,
+    mock_json_cache: MagicMock,
+    mock_queue_cache: MagicMock,
 ) -> AnalysisQueueService:
     """Return a configured AnalysisQueueService backed by mock engines."""
     return AnalysisQueueService(
@@ -31,9 +30,9 @@ def queue_service(
 
 
 def test_submit_log_nominal_persists_job_and_enqueues(
-        queue_service: AnalysisQueueService,
-        mock_json_cache: MagicMock,
-        mock_queue_cache: MagicMock,
+    queue_service: AnalysisQueueService,
+    mock_json_cache: MagicMock,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Nominal: checks capacity, persists PENDING AnalysisJobRecord, and pushes job_key to FIFO queue."""
     mock_queue_cache.pending_size.return_value = 2
@@ -68,9 +67,9 @@ def test_submit_log_nominal_persists_job_and_enqueues(
 
 
 def test_submit_log_raises_429_when_queue_at_max_capacity(
-        queue_service: AnalysisQueueService,
-        mock_json_cache: MagicMock,
-        mock_queue_cache: MagicMock,
+    queue_service: AnalysisQueueService,
+    mock_json_cache: MagicMock,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Backpressure: raises HTTP 429 and avoids storage/enqueue when pending_size >= max_pending_size."""
     mock_queue_cache.pending_size.return_value = 5
@@ -88,9 +87,9 @@ def test_submit_log_raises_429_when_queue_at_max_capacity(
 
 
 def test_submit_log_raises_500_when_pending_size_check_fails(
-        queue_service: AnalysisQueueService,
-        mock_json_cache: MagicMock,
-        mock_queue_cache: MagicMock,
+    queue_service: AnalysisQueueService,
+    mock_json_cache: MagicMock,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Broker failure: translates pending_size exception into opaque HTTP 500."""
     mock_queue_cache.pending_size.side_effect = ConnectionError("Redis unreachable")
@@ -108,9 +107,9 @@ def test_submit_log_raises_500_when_pending_size_check_fails(
 
 
 def test_submit_log_raises_500_when_json_insert_returns_false(
-        queue_service: AnalysisQueueService,
-        mock_json_cache: MagicMock,
-        mock_queue_cache: MagicMock,
+    queue_service: AnalysisQueueService,
+    mock_json_cache: MagicMock,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Persistence failure: raises opaque HTTP 500 and avoids enqueue if JSON insert returns False."""
     mock_queue_cache.pending_size.return_value = 0
@@ -129,9 +128,9 @@ def test_submit_log_raises_500_when_json_insert_returns_false(
 
 
 def test_submit_log_rolls_back_json_record_and_raises_500_when_enqueue_fails(
-        queue_service: AnalysisQueueService,
-        mock_json_cache: MagicMock,
-        mock_queue_cache: MagicMock,
+    queue_service: AnalysisQueueService,
+    mock_json_cache: MagicMock,
+    mock_queue_cache: MagicMock,
 ) -> None:
     """Rollback: deletes persisted JSON record and raises opaque HTTP 500 if enqueue crashes."""
     mock_queue_cache.pending_size.return_value = 0
