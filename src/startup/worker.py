@@ -16,13 +16,13 @@ logger = logging.getLogger(__name__)
 
 
 def start_analysis_worker(
-        settings: Settings,
-        json_engine: IJsonStorageEngine,
-        queue_engine: IQueueEngine,
-        llm_engine: ILlmEngine,
-        embedding_engine: IEmbeddingEngine,
-        vector_engine: IVectorSearchEngine,
-        progress_service: JobProgressService | None = None,
+    settings: Settings,
+    json_engine: IJsonStorageEngine,
+    queue_engine: IQueueEngine,
+    llm_engine: ILlmEngine,
+    embedding_engine: IEmbeddingEngine,
+    vector_engine: IVectorSearchEngine,
+    progress_service: JobProgressService | None = None,
 ) -> asyncio.Task[None]:
     """Instantiate and schedule the background forensic analysis worker task."""
     logger.info("[WORKER STARTUP] Scheduling background forensic worker...")

@@ -15,9 +15,9 @@ class JobProgressService:
     """
 
     def __init__(
-            self,
-            queue_engine: IQueueEngine,
-            connection_manager: WebSocketConnectionManager,
+        self,
+        queue_engine: IQueueEngine,
+        connection_manager: WebSocketConnectionManager,
     ) -> None:
         self._queue_engine = queue_engine
         self._connection_manager = connection_manager
@@ -50,4 +50,6 @@ class JobProgressService:
             snapshot = await asyncio.to_thread(self.get_snapshot)
             await self._connection_manager.broadcast_json(snapshot)
         except Exception as err:
-            logger.warning(f"[PROGRESS SERVICE] Failed to broadcast job progress: {str(err)}")
+            logger.warning(
+                f"[PROGRESS SERVICE] Failed to broadcast job progress: {err!s}"
+            )

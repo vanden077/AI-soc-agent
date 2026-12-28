@@ -17,17 +17,17 @@ class RedisDriver:
     """
 
     def __init__(
-            self,
-            host: str | None = None,
-            port: int | None = None,
-            ssl: bool = True,
-            username: str | None = None,
-            password: str | None = None,
-            max_size_pool: int = 50,
-            retry_strategy: int = 3,
-            decode_responses: bool = True,
-            db: int = 0,
-            vector_capability: bool = False,
+        self,
+        host: str | None = None,
+        port: int | None = None,
+        ssl: bool = True,
+        username: str | None = None,
+        password: str | None = None,
+        max_size_pool: int = 50,
+        retry_strategy: int = 3,
+        decode_responses: bool = True,
+        db: int = 0,
+        vector_capability: bool = False,
     ):
         self._host = "localhost" if host is None else host
         self._port = 6379 if port is None else port
@@ -178,7 +178,7 @@ class RedisDriver:
     # KEY LISTING
     # ============================================================================
     def list_keys(
-            self, match: str | None = None, batch_size: int = 500
+        self, match: str | None = None, batch_size: int = 500
     ) -> tuple[int, list[str]]:
         """
         https://redis.io/docs/latest/commands/scan/

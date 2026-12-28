@@ -16,10 +16,10 @@ class JobQueryService:
     """
 
     def __init__(
-            self,
-            json_engine: IJsonStorageEngine,
-            queue_engine: IQueueEngine,
-            job_key_prefix: str,
+        self,
+        json_engine: IJsonStorageEngine,
+        queue_engine: IQueueEngine,
+        job_key_prefix: str,
     ) -> None:
         self._json_engine = json_engine
         self._queue_engine = queue_engine
@@ -30,7 +30,9 @@ class JobQueryService:
         try:
             pending_keys = self._queue_engine.get_pending()
         except Exception as err:
-            logger.error(f"[JOB QUERY SERVICE] Failed to retrieve pending jobs: {err!s}")
+            logger.error(
+                f"[JOB QUERY SERVICE] Failed to retrieve pending jobs: {err!s}"
+            )
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
         queue_size = len(pending_keys)

@@ -74,7 +74,7 @@ class PersistenceManager:
         return self._factory.create_json_engine(**connection_kwargs)
 
     def create_vector_search_engine(
-            self, index_path: str, **connection_kwargs: Any
+        self, index_path: str, **connection_kwargs: Any
     ) -> IVectorSearchEngine:
         """Instantiate and initialize a read-only semantic vector search engine.
 
@@ -100,11 +100,11 @@ class PersistenceManager:
         )
 
     def create_vector_ingestion_engine(
-            self,
-            index_path: str,
-            target_vector_field: str,
-            semantic_hashes_key: str,
-            **connection_kwargs: Any,
+        self,
+        index_path: str,
+        target_vector_field: str,
+        semantic_hashes_key: str,
+        **connection_kwargs: Any,
     ) -> IVectorIngestionEngine:
         """Instantiate and initialize an ephemeral batch vector ingestion engine.
 
@@ -136,11 +136,11 @@ class PersistenceManager:
         )
 
     def create_queue_engine(
-            self,
-            pending_key: str,
-            done_key: str,
-            max_done_history: int = 100,
-            **connection_kwargs: Any,
+        self,
+        pending_key: str,
+        done_key: str,
+        max_done_history: int = 100,
+        **connection_kwargs: Any,
     ) -> IQueueEngine:
         """Instantiate and initialize an isolated FIFO job queue engine.
 

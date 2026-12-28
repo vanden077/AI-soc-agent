@@ -35,7 +35,7 @@ def _session_settings() -> Settings:
         REDIS_QUEUE_MAX_DONE_HISTORY=10,
         REDIS_JOBS_TTL=10,
         WORKER_POLL_INTERVAL=0.5,
-        EMBEDDING_ENGINE="huggingface",
+        EMBEDDING_ENGINE="fastembed",
         EMBEDDING_MODEL_NAME="all-MiniLM-L6-v2",
         EMBEDDING_DIMENSION=384,
         LLM_ENGINE="ollama",

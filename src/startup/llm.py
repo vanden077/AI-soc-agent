@@ -31,9 +31,9 @@ def init_llm(settings: Settings) -> ILlmEngine:
 
 
 def warmup_llm_background(
-        llm_engine: ILlmEngine,
-        embedding_engine: IEmbeddingEngine,
-        vector_engine: IVectorSearchEngine,
+    llm_engine: ILlmEngine,
+    embedding_engine: IEmbeddingEngine,
+    vector_engine: IVectorSearchEngine,
 ) -> asyncio.Task[None]:
     """Schedule a non-blocking background warmup probe through ForensicService without persisting anything."""
 

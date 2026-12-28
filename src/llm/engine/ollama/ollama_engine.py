@@ -31,7 +31,7 @@ class OllamaEngine(ILlmEngine[ChatOllama]):
         )
 
     def analyze_event[T: BaseModel](
-            self, prompt: list[tuple[str, str]], response_schema: type[T]
+        self, prompt: list[tuple[str, str]], response_schema: type[T]
     ) -> T:
         """
         Analyze a contextual event and return a structured response (pydantic schema).

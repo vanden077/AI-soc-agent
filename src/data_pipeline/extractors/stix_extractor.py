@@ -110,8 +110,8 @@ class StixExtractor:
         tactics: list[str] = []
         for phase in phases:
             if (
-                    isinstance(phase, dict)
-                    and phase.get("kill_chain_name") == "mitre-attack"
+                isinstance(phase, dict)
+                and phase.get("kill_chain_name") == "mitre-attack"
             ):  # pragma: no branch
                 # if kill_chain_phases is not a dict, it means that stix file is corrupted, we don't want to override
                 # this object.

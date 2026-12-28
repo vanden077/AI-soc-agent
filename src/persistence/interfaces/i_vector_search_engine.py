@@ -12,12 +12,12 @@ class IVectorSearchEngine(ABC):
 
     @abstractmethod
     def similarity_search[T: BaseModel](
-            self,
-            query_vector: list[float],
-            response_model: type[T],
-            vector_field: str | None = None,
-            filter_expression: dict[str, str] | None = None,
-            limit: int = 5,
+        self,
+        query_vector: list[float],
+        response_model: type[T],
+        vector_field: str | None = None,
+        filter_expression: dict[str, str] | None = None,
+        limit: int = 5,
     ) -> list[T]:
         """Executes a semantic nearest-neighbor search and hydrates results into `response_model`."""
 

@@ -44,12 +44,12 @@ class VectorCacheClient(IVectorSearchEngine):
         self._metadata_fields = self._driver.get_index_metadata_fields()
 
     def similarity_search[T: BaseModel](
-            self,
-            query_vector: list[float],
-            response_model: type[T],
-            vector_field: str | None = None,
-            filter_expression: dict[str, str] | None = None,
-            limit: int = 5,
+        self,
+        query_vector: list[float],
+        response_model: type[T],
+        vector_field: str | None = None,
+        filter_expression: dict[str, str] | None = None,
+        limit: int = 5,
     ) -> list[T]:
         """Performs a linear, hybrid semantic similarity search starting from raw text.
 
@@ -156,10 +156,10 @@ class VectorCacheClient(IVectorSearchEngine):
         return fields_to_return
 
     def _parse_and_clean_results(
-            self,
-            results: Sequence[dict[str, Any]],
-            response_model: type[T],
-            vector_name: str,
+        self,
+        results: Sequence[dict[str, Any]],
+        response_model: type[T],
+        vector_name: str,
     ) -> list[T]:
         """Filters tensor data, strips database technicalities, and computes a universal normalized similarity.
 
@@ -207,7 +207,7 @@ class VectorCacheClient(IVectorSearchEngine):
 
     @staticmethod
     def _build_tag_filter(
-            metadata_tags: dict[str, str] | None,
+        metadata_tags: dict[str, str] | None,
     ) -> FilterExpression | None:
         """
         Translates an agnostic key-value dictionary into a RedisVL FilterExpression.

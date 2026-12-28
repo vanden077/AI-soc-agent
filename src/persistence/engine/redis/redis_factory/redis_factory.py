@@ -31,9 +31,9 @@ class RedisPersistenceFactory(IPersistenceFactory):
         return JsonCacheClient(driver=driver)
 
     def create_vector_search_engine(
-            self,
-            index_path: str,
-            **kwargs: Any,
+        self,
+        index_path: str,
+        **kwargs: Any,
     ) -> IVectorSearchEngine:
         """Instantiate and initialize a read-only RedisVL vector search engine (RESP2)."""
         driver = RedisDriver(**kwargs, vector_capability=True)
@@ -48,11 +48,11 @@ class RedisPersistenceFactory(IPersistenceFactory):
             raise
 
     def create_vector_ingestion_engine(
-            self,
-            index_path: str,
-            target_vector_field: str,
-            semantic_hashes_key: str,
-            **kwargs: Any,
+        self,
+        index_path: str,
+        target_vector_field: str,
+        semantic_hashes_key: str,
+        **kwargs: Any,
     ) -> IVectorIngestionEngine:
         """Instantiate and initialize an ephemeral RedisVL batch ingestion engine (RESP2)."""
         driver = RedisDriver(**kwargs, vector_capability=True)
@@ -71,11 +71,11 @@ class RedisPersistenceFactory(IPersistenceFactory):
             raise
 
     def create_queue_engine(
-            self,
-            pending_key: str,
-            done_key: str,
-            max_done_history: int = 100,
-            **kwargs: Any,
+        self,
+        pending_key: str,
+        done_key: str,
+        max_done_history: int = 100,
+        **kwargs: Any,
     ) -> IQueueEngine:
         """Instantiate and initialize an isolated Redis FIFO job queue engine (RESP3)."""
         driver = RedisDriver(**kwargs, vector_capability=False)

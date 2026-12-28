@@ -39,7 +39,9 @@ class WebSocketConnectionManager:
             try:
                 await connection.send_json(payload)
             except Exception as err:
-                logger.debug(f"[WS MANAGER] Dropping unreachable WebSocket client: {str(err)}")
+                logger.debug(
+                    f"[WS MANAGER] Dropping unreachable WebSocket client: {err!s}"
+                )
                 stale.append(connection)
 
         for connection in stale:

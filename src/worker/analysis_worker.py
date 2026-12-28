@@ -22,16 +22,16 @@ class AnalysisWorker:
     """
 
     def __init__(
-            self,
-            json_engine: IJsonStorageEngine,
-            queue_engine: IQueueEngine,
-            llm_engine: ILlmEngine,
-            embedding_engine: IEmbeddingEngine,
-            vector_engine: IVectorSearchEngine,
-            job_key_prefix: str,
-            job_ttl: int = 86_400,
-            poll_interval: float = 0.5,
-            progress_service: JobProgressService | None = None,
+        self,
+        json_engine: IJsonStorageEngine,
+        queue_engine: IQueueEngine,
+        llm_engine: ILlmEngine,
+        embedding_engine: IEmbeddingEngine,
+        vector_engine: IVectorSearchEngine,
+        job_key_prefix: str,
+        job_ttl: int = 86_400,
+        poll_interval: float = 0.5,
+        progress_service: JobProgressService | None = None,
     ) -> None:
         self._json_engine = json_engine
         self._queue_engine = queue_engine
@@ -77,7 +77,9 @@ class AnalysisWorker:
                 analysis = await self._execute_forensic_workflow(record=record)
                 record.analysis = analysis
                 await self._update_status(record=record, status=JobStatus.COMPLETED)
-                logger.info(f"[ANALYSIS WORKER] Job {record.job_id} completed successfully.")
+                logger.info(
+                    f"[ANALYSIS WORKER] Job {record.job_id} completed successfully."
+                )
             except Exception as err:
                 logger.error(f"[ANALYSIS WORKER] Job {record.job_id} failed: {err!s}")
                 record.error = "Forensic analysis failed."
@@ -96,11 +98,15 @@ class AnalysisWorker:
         """Retrieve and validate the persisted job payload from JSON storage."""
         raw_data = await asyncio.to_thread(self._json_engine.get, job_key)
         if raw_data is None:
-            logger.warning(f"[ANALYSIS WORKER] Job '{job_key}' missing or expired in JSON storage, skipping.")
+            logger.warning(
+                f"[ANALYSIS WORKER] Job '{job_key}' missing or expired in JSON storage, skipping."
+            )
             return None
         return AnalysisJobRecord.model_validate(raw_data)
 
-    async def _update_status(self, record: AnalysisJobRecord, status: JobStatus) -> None:
+    async def _update_status(
+        self, record: AnalysisJobRecord, status: JobStatus
+    ) -> None:
         """Update job status and persist the updated record in JSON storage."""
         record.status = status
         await asyncio.to_thread(
@@ -111,7 +117,7 @@ class AnalysisWorker:
         )
 
     async def _execute_forensic_workflow(
-            self, record: AnalysisJobRecord
+        self, record: AnalysisJobRecord
     ) -> ThreatAnalysis:
         """Run the synchronous AI correlation pipeline inside a dedicated worker thread."""
         forensic_service = ForensicService(
