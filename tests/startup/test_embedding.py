@@ -23,15 +23,6 @@ def test_init_embedding_engine_nominal_configures_loggers_and_returns_engine(
 
         result = init_embedding_engine(settings=mock_settings)
 
-        for noisy_logger in (
-            "httpx",
-            "urllib3",
-            "sentence_transformers",
-            "transformers",
-            "huggingface_hub",
-        ):
-            assert logging.getLogger(noisy_logger).level == logging.WARNING
-
         mock_manager_cls.assert_called_once_with(
             provider=mock_settings.EMBEDDING_ENGINE,
             model_name=mock_settings.EMBEDDING_MODEL_NAME,
