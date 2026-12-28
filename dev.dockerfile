@@ -8,11 +8,13 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 ENV PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
+    UV_CACHE_DIR=/home/appuser/.cache/uv \
+    FASTEMBED_CACHE_PATH=/home/appuser/.cache/fastembed
     PATH="/app/.venv/bin:$PATH"
 
 RUN groupadd --gid ${GID} appuser \
     && useradd --uid ${UID} --gid ${GID} --create-home appuser \
-    && mkdir -p /app /home/appuser/.cache/uv /home/appuser/.cache/huggingface \
+    && mkdir -p /app /home/appuser/.cache/uv /home/appuser/.cache/fastembed \
     && chown -R appuser:appuser /app /home/appuser/.cache
 
 WORKDIR /app

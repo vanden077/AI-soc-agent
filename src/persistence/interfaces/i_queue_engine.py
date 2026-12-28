@@ -6,6 +6,7 @@ class IQueueEngine(ABC):
     Domain-agnostic contract for FIFO background job queuing and completion tracking.
     Decouples asynchronous ingestion endpoints and workers from underlying queue brokers.
     """
+
     @abstractmethod
     def initialize(self) -> None:
         """Prepare underlying broker resources (streams, groups, topics) idempotently."""

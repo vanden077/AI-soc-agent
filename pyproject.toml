@@ -11,23 +11,18 @@ dependencies = [
     "fastapi[standard]>=0.115.0",
     "pydantic>=2.10.0",
     "langchain-ollama>=1.1.0",
-    "langchain-huggingface>=0.1.0",
-    "sentence-transformers>=3.0.0",
-    "torch>=2.2.0",
     "redis[hiredis]>=5.2.0",
     "redisvl==0.27.2", # Pinned: upstream releases introduce frequent breaking schema changes
     "ijson>=3.6.0",
     "numpy>=2.5.4",
     "pyyaml>=6.0.3",
+    "fastembed>=0.10.0",
 ]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
-
-[tool.uv.sources]
-torch = { index = "pytorch-cpu" }
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

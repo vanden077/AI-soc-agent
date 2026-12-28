@@ -16,5 +16,5 @@ __all__ = [
     "load_env_vars",
     "run_pipeline",
     "start_analysis_worker",
-    "warmup_llm_background"
+    "warmup_llm_background",
 ]

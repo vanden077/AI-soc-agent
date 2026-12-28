@@ -37,11 +37,11 @@ class StixPipeline:
     """
 
     def __init__(
-            self,
-            cache_client: IVectorIngestionEngine,
-            embedding_engine: IEmbeddingEngine,
-            file_path: Path,
-            batch_size: int = 50,
+        self,
+        cache_client: IVectorIngestionEngine,
+        embedding_engine: IEmbeddingEngine,
+        file_path: Path,
+        batch_size: int = 50,
     ) -> None:
         """
         Initializes the pipeline with required infrastructure and active embedding engine.
@@ -81,7 +81,7 @@ class StixPipeline:
 
             try:
                 for batch_idx, (batch_buffer, text_embedding_buffer) in enumerate(
-                        batch_generator, start=1
+                    batch_generator, start=1
                 ):
                     # Capture batch boundaries for observability
                     start_mitre_id = batch_buffer[0]["id"]
@@ -181,7 +181,7 @@ class StixPipeline:
 
     @staticmethod
     def _filter_extract_stix_object(
-            stix_object: dict[str, Any],
+        stix_object: dict[str, Any],
     ) -> dict[str, Any] | None:
         """
         From a given stix object extracted from stix document,
@@ -206,6 +206,6 @@ class StixPipeline:
         if extracted_data["mitre_id"] not in self._remote_hashes:
             return True
         return (
-                extracted_data["semantic_hash"]
-                != self._remote_hashes[extracted_data["mitre_id"]]
+            extracted_data["semantic_hash"]
+            != self._remote_hashes[extracted_data["mitre_id"]]
         )

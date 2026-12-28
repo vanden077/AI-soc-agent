@@ -8,7 +8,7 @@ class ILlmEngine[TLLMEngine](ABC):
 
     @abstractmethod
     def __init__(
-            self, base_url: str, model_name: str, temperature: float = 0.0
+        self, base_url: str, model_name: str, temperature: float = 0.0
     ) -> None:
         """Initialize the LLM engine with standard connection and inference parameters."""
 
@@ -18,7 +18,7 @@ class ILlmEngine[TLLMEngine](ABC):
 
     @abstractmethod
     def analyze_event[T: BaseModel](
-            self, prompt: list[tuple[str, str]], response_schema: type[T]
+        self, prompt: list[tuple[str, str]], response_schema: type[T]
     ) -> T:
         """
         Generate a structured response based on any arbitrary Pydantic schema.

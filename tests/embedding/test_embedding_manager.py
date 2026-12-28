@@ -15,7 +15,7 @@ def test_init_resolves_registered_provider_and_exposes_engine(
     """Nominal: resolves a valid provider from _ENGINE_REGISTRY and instantiates its engine."""
     mocker.patch.dict(
         EmbeddingManager._ENGINE_REGISTRY,
-        {EmbeddingProvider.HUGGINGFACE: "fake.module.DummyEmbeddingEngine"},
+        {EmbeddingProvider.FASTEMBED: "fake.module.DummyEmbeddingEngine"},
         clear=True,
     )
     mocker.patch(
@@ -24,7 +24,7 @@ def test_init_resolves_registered_provider_and_exposes_engine(
     )
 
     manager = EmbeddingManager(
-        provider=EmbeddingProvider.HUGGINGFACE.value,
+        provider=EmbeddingProvider.FASTEMBED.value,
         model_name="BAAI/bge-small-en-v1.5",
     )
 
@@ -52,6 +52,6 @@ def test_init_raises_not_implemented_error_when_provider_unregistered(mocker) ->
         match="is listed but not yet implemented",
     ):
         EmbeddingManager(
-            provider=EmbeddingProvider.HUGGINGFACE.value,
+            provider=EmbeddingProvider.FASTEMBED.value,
             model_name="BAAI/bge-small-en-v1.5",
         )

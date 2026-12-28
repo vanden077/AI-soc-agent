@@ -6,7 +6,7 @@ from langchain_ollama import ChatOllama
 from pydantic import ValidationError
 from pydantic_core import InitErrorDetails
 from src.constants import Settings
-from src.llm.engine import OllamaEngine
+from src.llm.engine.ollama.ollama_engine import OllamaEngine
 
 from tests.llm.engine.conftest import DummyStructuredOutput
 

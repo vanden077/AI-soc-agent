@@ -4,7 +4,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from src.constants import Settings
-from src.llm.engine import OllamaEngine
+from src.llm.engine.ollama.ollama_engine import OllamaEngine
 
 
 @pytest.fixture

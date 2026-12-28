@@ -15,7 +15,9 @@ class AnalysisJobRecord(BaseModel):
         default=JobStatus.PENDING,
         description="Current execution state of the background analysis job.",
     )
-    log_ingress_payload: LogIngressPayload = Field(description="Ingress log posted by user.")
+    log_ingress_payload: LogIngressPayload = Field(
+        description="Ingress log posted by user."
+    )
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(UTC),
         description="UTC timestamp when the job was ingested.",
