@@ -7,7 +7,7 @@ from soc_core.interfaces.persistence import (
     IVectorSearchEngine,
 )
 from src.api.schemas import AnalysisJobRecord, JobStatus
-from src.api.services import ForensicService, JobProgressService
+from src.api.services import ForensicService
 from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
 from src.soc_agent.schemas import ThreatAnalysis
@@ -31,7 +31,6 @@ class AnalysisWorker:
         job_key_prefix: str,
         job_ttl: int = 86_400,
         poll_interval: float = 0.5,
-        progress_service: JobProgressService | None = None,
     ) -> None:
         self._json_engine = json_engine
         self._queue_engine = queue_engine
@@ -41,7 +40,6 @@ class AnalysisWorker:
         self._job_key_prefix = job_key_prefix
         self._job_ttl = job_ttl
         self._poll_interval = poll_interval
-        self._progress_service = progress_service
 
     async def run(self) -> None:
         """Continuously poll the pending queue until canceled on application shutdown."""
@@ -65,33 +63,21 @@ class AnalysisWorker:
         if record is None:
             return True
 
-        # If progress service is bound, increment its internal counter and notify WebSocket
-        if self._progress_service is not None:
-            self._progress_service.job_started()
-            await self._progress_service.notify_progress()
+        await self._update_status(record=record, status=JobStatus.PROCESSING)
 
         try:
-            await self._update_status(record=record, status=JobStatus.PROCESSING)
+            analysis = await self._execute_forensic_workflow(record=record)
+            record.analysis = analysis
+            await self._update_status(record=record, status=JobStatus.COMPLETED)
+            logger.info(
+                f"[ANALYSIS WORKER] Job {record.job_id} completed successfully."
+            )
+        except Exception as err:
+            logger.error(f"[ANALYSIS WORKER] Job {record.job_id} failed: {err!s}")
+            record.error = "Forensic analysis failed."
+            await self._update_status(record=record, status=JobStatus.FAILED)
 
-            try:
-                analysis = await self._execute_forensic_workflow(record=record)
-                record.analysis = analysis
-                await self._update_status(record=record, status=JobStatus.COMPLETED)
-                logger.info(
-                    f"[ANALYSIS WORKER] Job {record.job_id} completed successfully."
-                )
-            except Exception as err:
-                logger.error(f"[ANALYSIS WORKER] Job {record.job_id} failed: {err!s}")
-                record.error = "Forensic analysis failed."
-                await self._update_status(record=record, status=JobStatus.FAILED)
-
-            await asyncio.to_thread(self._queue_engine.mark_done, job_key)
-        finally:
-            # Notify WebSocket that job is finished, and calculate new X/Y done.
-            if self._progress_service is not None:
-                self._progress_service.job_finished()
-                await self._progress_service.notify_progress()
-
+        await asyncio.to_thread(self._queue_engine.mark_done, job_key)
         return True
 
     async def _load_job(self, job_key: str) -> AnalysisJobRecord | None:

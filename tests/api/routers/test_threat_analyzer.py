@@ -1,5 +1,5 @@
 import logging
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import MagicMock
 
 from fastapi import HTTPException, status
 from fastapi.testclient import TestClient
@@ -32,10 +32,6 @@ def test_ingest_and_process_log_nominal_returns_202_and_queued_response(
             "src.api.routers.threat_analyzer.AnalysisQueueService"
         )
         mock_service_cls.return_value.submit_log.return_value = expected_response
-        mock_notify = mocker.patch(
-            "src.api.routers.threat_analyzer.JobProgressService.notify_progress",
-            new_callable=AsyncMock,
-        )
 
         response = mock_client.post(
             "/threat_analyzer",
@@ -59,7 +55,7 @@ def test_ingest_and_process_log_nominal_returns_202_and_queued_response(
                 raw_log="EventID=10 TargetImage=lsass.exe",
             )
         )
-        mock_notify.assert_awaited_once()
+
         assert response.json() == expected_response.model_dump(mode="json")
         assert (
             "[THREAT ROUTER] Received ingress log request for platform: 'windows'"

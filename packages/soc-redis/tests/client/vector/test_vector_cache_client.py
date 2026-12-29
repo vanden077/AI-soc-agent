@@ -494,6 +494,7 @@ def test_build_tag_filter_combines_multiple_tags() -> None:
     assert "platforms" in str(expr)
     assert "tactic" in str(expr)
 
+
 # ---------------------------------------------------------------------------
 # Driver methods call
 # ---------------------------------------------------------------------------

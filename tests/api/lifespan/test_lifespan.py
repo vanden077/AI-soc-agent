@@ -4,8 +4,6 @@ from unittest.mock import MagicMock
 
 import pytest
 from fastapi import FastAPI
-from src.api.services import JobProgressService
-from src.api.websocket import WebSocketConnectionManager
 from src.constants import Settings
 from src.main import lifespan
 
@@ -59,8 +57,6 @@ async def test_lifespan_executes_all_helpers_and_closes_resources_on_stop(
         assert context["json_cache"] is mock_json_cache
         assert context["vector_cache"] is mock_vector_cache
         assert context["queue_cache"] is mock_queue_cache
-        assert isinstance(context["ws_manager"], WebSocketConnectionManager)
-        assert isinstance(context["progress_service"], JobProgressService)
 
         spy_worker.assert_called_once_with(
             settings=prod_settings,
@@ -69,7 +65,6 @@ async def test_lifespan_executes_all_helpers_and_closes_resources_on_stop(
             llm_engine=mock_llm_engine,
             embedding_engine=mock_embedding_engine,
             vector_engine=mock_vector_cache,
-            progress_service=context["progress_service"],
         )
         lifespan_mocks.warmup_llm_background.assert_called_once_with(
             llm_engine=mock_llm_engine,
