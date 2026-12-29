@@ -5,11 +5,11 @@ from typing import Any
 
 import ijson
 
+from soc_core.interfaces.persistence import IVectorIngestionEngine
 from src.data_pipeline.compilers.stix_compiler import StixCompiler
 from src.data_pipeline.extractors.stix_extractor import StixExtractor
 from src.data_pipeline.filters.stix_filter import StixFilter
 from src.embedding.interfaces import IEmbeddingEngine
-from src.persistence.interfaces import IVectorIngestionEngine
 
 logger = logging.getLogger(__name__)
 

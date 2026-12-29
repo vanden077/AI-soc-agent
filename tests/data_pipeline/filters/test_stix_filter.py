@@ -1,6 +1,5 @@
 import pytest
 from src.data_pipeline.filters.stix_filter import StixFilter
-
 from tests.dataset_test import STIX_MOCK
 
 

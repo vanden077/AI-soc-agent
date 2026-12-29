@@ -3,8 +3,8 @@ from collections.abc import Mapping
 
 from fastapi import HTTPException, status
 
+from soc_core.interfaces.persistence import IJsonStorageEngine, IQueueEngine
 from src.api.schemas import AnalysisJobRecord, AnalysisQueuedResponse, JobStatus
-from src.persistence.interfaces import IJsonStorageEngine, IQueueEngine
 
 logger = logging.getLogger(__name__)
 

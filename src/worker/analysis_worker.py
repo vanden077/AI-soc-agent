@@ -1,15 +1,15 @@
 import asyncio
 import logging
 
-from src.api.schemas import AnalysisJobRecord, JobStatus
-from src.api.services import ForensicService, JobProgressService
-from src.embedding.interfaces import IEmbeddingEngine
-from src.llm.interfaces import ILlmEngine
-from src.persistence.interfaces import (
+from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
     IVectorSearchEngine,
 )
+from src.api.schemas import AnalysisJobRecord, JobStatus
+from src.api.services import ForensicService, JobProgressService
+from src.embedding.interfaces import IEmbeddingEngine
+from src.llm.interfaces import ILlmEngine
 from src.soc_agent.schemas import ThreatAnalysis
 
 logger = logging.getLogger(__name__)

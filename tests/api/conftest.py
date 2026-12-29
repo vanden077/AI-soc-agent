@@ -15,7 +15,8 @@ from src.constants import Settings
 from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
 from src.main import app
-from src.persistence.interfaces import (
+
+from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
     IVectorSearchEngine,

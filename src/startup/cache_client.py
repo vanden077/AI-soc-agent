@@ -1,12 +1,12 @@
 import logging
 
-from src.constants import Settings
-from src.persistence import PersistenceManager
-from src.persistence.interfaces import (
+from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
     IVectorSearchEngine,
 )
+from src.constants import Settings
+from src.persistence import PersistenceManager
 
 logger = logging.getLogger(__name__)
 

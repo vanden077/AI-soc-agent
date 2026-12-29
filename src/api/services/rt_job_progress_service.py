@@ -2,8 +2,8 @@ import asyncio
 import logging
 from typing import Any
 
+from soc_core.interfaces.persistence import IQueueEngine
 from src.api.websocket import WebSocketConnectionManager
-from src.persistence.interfaces import IQueueEngine
 
 logger = logging.getLogger(__name__)
 

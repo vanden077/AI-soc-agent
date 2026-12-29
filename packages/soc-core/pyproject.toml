@@ -1,0 +1,12 @@
+[build-system]
+requires = ["uv_build>=0.12.10,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "soc-core"
+version = "0.1.0"
+description = "Core domain contracts and interfaces for SOC Agent"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.10.0",
+]

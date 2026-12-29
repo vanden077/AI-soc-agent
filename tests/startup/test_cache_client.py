@@ -3,12 +3,13 @@ from unittest.mock import MagicMock
 
 import pytest
 from src.constants import Settings
-from src.persistence.interfaces import (
+from src.startup.cache_client import init_json_pool, init_queue_pool, init_vector_pool
+
+from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
     IVectorSearchEngine,
 )
-from src.startup.cache_client import init_json_pool, init_queue_pool, init_vector_pool
 
 
 def test_init_json_pool_nominal_creates_isolated_json_engine(

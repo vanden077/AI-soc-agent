@@ -1,13 +1,13 @@
 import asyncio
 import logging
 
+from soc_core.interfaces.persistence import IVectorSearchEngine
 from src.api.schemas import AvailablePlatforms
 from src.api.services import ForensicService
 from src.constants import Settings
 from src.embedding.interfaces import IEmbeddingEngine
 from src.llm import LlmManager
 from src.llm.interfaces import ILlmEngine
-from src.persistence.interfaces import IVectorSearchEngine
 
 logger = logging.getLogger(__name__)
 
