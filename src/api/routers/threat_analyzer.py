@@ -5,7 +5,7 @@ from fastapi import APIRouter, Body, Request, status
 
 from src.api.dev_setup import THREAT_ANALYZER_EXAMPLES
 from src.api.schemas import AnalysisQueuedResponse, LogIngressPayload
-from src.api.services import AnalysisQueueService, JobProgressService
+from src.api.services import AnalysisQueueService
 
 logger = logging.getLogger(__name__)
 
@@ -26,12 +26,11 @@ async def ingest_and_process_log(
 ) -> AnalysisQueuedResponse:
     """
     Validates HTTP boundaries and delegates asynchronous job persistence and FIFO queuing
-    to AnalysisQueueService, then broadcasts updated queue progress.
+    to AnalysisQueueService.
     """
     settings = request.state.settings
     json_cache = request.state.json_cache
     queue_cache = request.state.queue_cache
-    progress_service: JobProgressService = request.state.progress_service
 
     logger.info(
         f"[THREAT ROUTER] Received ingress log request for platform: '{payload.platform}'"
@@ -43,6 +42,4 @@ async def ingest_and_process_log(
         job_ttl=settings.REDIS_JOBS_TTL,
         job_key_prefix=settings.REDIS_JSON_DOCUMENT_KEY,
     )
-    queued_response = queue_service.submit_log(payload=payload)
-    await progress_service.notify_progress()
-    return queued_response
+    return queue_service.submit_log(payload=payload)

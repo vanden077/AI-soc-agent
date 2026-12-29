@@ -8,14 +8,13 @@ from src.api.schemas import (
     JobStatus,
     LogIngressPayload,
 )
-from src.api.services import JobProgressService
 from src.soc_agent.schemas import ThreatAnalysis
 from src.worker import AnalysisWorker
 
 
-def _build_worker(
-    progress_service: JobProgressService | None = None,
-) -> tuple[AnalysisWorker, MagicMock, MagicMock, MagicMock, MagicMock, MagicMock]:
+def _build_worker() -> tuple[
+    AnalysisWorker, MagicMock, MagicMock, MagicMock, MagicMock, MagicMock
+]:
     """Helper constructing an AnalysisWorker with isolated engine mocks."""
     json_engine = MagicMock()
     queue_engine = MagicMock()
@@ -32,7 +31,6 @@ def _build_worker(
         job_key_prefix="job:",
         job_ttl=3600,
         poll_interval=0.01,
-        progress_service=progress_service,
     )
     return (
         worker,
@@ -72,10 +70,8 @@ async def test_process_next_job_skips_when_job_record_missing() -> None:
 
 async def test_process_next_job_nominal_completes_and_marks_done(mocker) -> None:
     """Nominal: transitions job PENDING -> PROCESSING -> COMPLETED, persists analysis, and marks done."""
-    progress_service = MagicMock(spec=JobProgressService)
-    progress_service.notify_progress = AsyncMock()
     worker, json_engine, queue_engine, llm_engine, embedding_engine, vector_engine = (
-        _build_worker(progress_service=progress_service)
+        _build_worker()
     )
     job_id = "job-123"
     job_key = f"job:{job_id}"
@@ -126,9 +122,6 @@ async def test_process_next_job_nominal_completes_and_marks_done(mocker) -> None
     assert second_saved.error is None
 
     queue_engine.mark_done.assert_called_once_with(job_key)
-    progress_service.job_started.assert_called_once_with()
-    progress_service.job_finished.assert_called_once_with()
-    assert progress_service.notify_progress.await_count == 2
 
 
 async def test_process_next_job_marks_failed_and_done_when_workflow_crashes(

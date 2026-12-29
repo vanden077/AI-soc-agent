@@ -12,12 +12,9 @@ from soc_core.interfaces.persistence import (
 from src.api.dev_setup import configure_dev_helpers
 from src.api.routers import (
     health_route,
-    rt_threat_analysis_progress,
     threat_analyzer,
     threat_jobs,
 )
-from src.api.services import JobProgressService
-from src.api.websocket import WebSocketConnectionManager
 from src.constants import Settings
 from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
@@ -106,11 +103,6 @@ async def lifespan(ai_soc_agent: FastAPI):
         # ==============================================================================
         # PHASE 7: Start background forensic analysis worker
         # ==============================================================================
-        ws_manager = WebSocketConnectionManager()
-        progress_service = JobProgressService(
-            queue_engine=queue_cache,
-            connection_manager=ws_manager,
-        )
         worker_task: asyncio.Task[None] = start_analysis_worker(
             settings=settings,
             json_engine=json_cache,
@@ -118,7 +110,6 @@ async def lifespan(ai_soc_agent: FastAPI):
             llm_engine=llm_engine,
             embedding_engine=embedding_engine,
             vector_engine=vector_cache,
-            progress_service=progress_service,
         )
 
         # ==============================================================================
@@ -142,8 +133,6 @@ async def lifespan(ai_soc_agent: FastAPI):
             "json_cache": json_cache,
             "vector_cache": vector_cache,
             "queue_cache": queue_cache,
-            "ws_manager": ws_manager,
-            "progress_service": progress_service,
         }
     finally:
         # Gracefully stop background tasks
@@ -173,4 +162,3 @@ app = FastAPI(title="AI Soc agent.", lifespan=lifespan, docs_url=None)
 app.include_router(health_route)
 app.include_router(threat_analyzer)
 app.include_router(threat_jobs)
-app.include_router(rt_threat_analysis_progress)

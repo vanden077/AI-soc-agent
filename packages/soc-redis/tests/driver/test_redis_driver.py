@@ -17,6 +17,7 @@ def test_driver_instance(redis_driver_factory):
     assert driver.pool_size == 0  # because pool is not ready
     assert driver.decode_responses == True
 
+
 # ============================================================================
 # Connexion pool
 # ============================================================================
@@ -82,6 +83,7 @@ def test_close_disables_cache_operations(redis_driver_factory):
     # Check that no active connections are remaining
     assert len(driver.redis_client.connection_pool._available_connections) == 0
 
+
 # ============================================================================
 # Health check connexion
 # ============================================================================
@@ -108,6 +110,7 @@ def test_health_check_exception(redis_driver_factory, caplog):
         "Error something went wrong, cant ping Cache server: Redis AUTH failed or Network timeout."
         in caplog.messages
     )
+
 
 # ============================================================================
 # List all keys from specific database (database is linked to the pool)
@@ -290,9 +293,7 @@ def test_init_search_index_crash_on_creating_schema_from_yaml(
     driver = redis_driver_factory(decode_responses=False, vector_capability=True)
     driver.init_pool()
 
-    with patch(
-        "soc_redis.driver.redis_driver.SearchIndex"
-    ) as mock_search_index_cls:
+    with patch("soc_redis.driver.redis_driver.SearchIndex") as mock_search_index_cls:
         mock_search_index_cls.from_yaml.side_effect = exceptions(
             "error message from RedisVL"
         )
@@ -303,6 +304,7 @@ def test_init_search_index_crash_on_creating_schema_from_yaml(
             "Error while creating search index from mitre_attack_v1: error message from RedisVL"
             in caplog.messages
         )
+
 
 # ============================================================================
 # Get metadata from search index
@@ -342,6 +344,7 @@ def test_get_index_metadata_fields_raise_because_not_loaded(redis_driver_factory
         RuntimeError, match="Search index has not been loaded into the driver yet."
     ):
         driver.get_index_metadata_fields()
+
 
 # ============================================================================
 # Get vector fields from search index

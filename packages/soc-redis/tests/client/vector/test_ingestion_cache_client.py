@@ -125,6 +125,7 @@ def test_fetch_remote_hashes_fail_safe_on_exception(mocker, caplog):
     assert registry == {}
     assert "Failed to synchronize fingerprints: Redis network timeout" in caplog.text
 
+
 # ============================================================================
 # set_remote_hashes
 # ============================================================================
@@ -172,6 +173,7 @@ def test_set_remote_hashes_escalates_runtime_error_on_exception(mocker, caplog):
         "Failed to insert documents fingerprints into 'mitre:persistence:semantic_hashes': OOM Command not allowed"
         in caplog.text
     )
+
 
 # ============================================================================
 # _normalize_document_types
@@ -225,6 +227,7 @@ def test_normalize_document_types_strict_flattening_constraints(ingestion_cache)
     assert isinstance(raw_generic_doc["custom_tags"], list)
     assert "text_embedding" not in raw_generic_doc
 
+
 # ============================================================================
 # execute_bulk_upsert
 # ============================================================================
@@ -277,9 +280,7 @@ def test_ingestion_cache_health_delegates_to_driver(
     ingestion_cache: IngestionCacheClient,
 ) -> None:
     """Verify health() delegates directly to the underlying driver."""
-    with patch.object(
-        RedisDriver, "health", return_value=True
-    ) as mock_health:
+    with patch.object(RedisDriver, "health", return_value=True) as mock_health:
         assert ingestion_cache.health() is True
         mock_health.assert_called_once()
 

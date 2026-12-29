@@ -19,6 +19,7 @@ def test_redis_client_insert_and_get(json_cache: JsonCacheClient, flush_json_cac
     res_get = json_cache.get(key=cache_key)
     assert res_get == data
 
+
 def test_redis_client_get_key_none(json_cache: JsonCacheClient, flush_json_cache):
     """Test getting a key of type None don't crash and just return None"""
     cache_key = "test"
@@ -74,6 +75,7 @@ def test_redis_client_insert_exception(mocker, json_cache: JsonCacheClient, capl
         in caplog.messages
     )
 
+
 # ---------------------------------------------------------------------------
 # Delete method
 # ---------------------------------------------------------------------------
@@ -114,6 +116,7 @@ def test_redis_client_delete_exception(mocker, json_cache: JsonCacheClient, capl
         "Cache client error while deleting key testeuuuu: Mocked exception"
         in caplog.messages
     )
+
 
 # ---------------------------------------------------------------------------
 # Driver methods call
