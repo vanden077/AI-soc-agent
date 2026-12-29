@@ -1,0 +1,28 @@
+[build-system]
+requires = ["uv_build>=0.12.10,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "soc-redis"
+version = "0.1.0"
+description = "Modular Redis persistence adapter (JSON, Streams Queue, RedisVL Vector)"
+requires-python = ">=3.13"
+dependencies = [
+    "soc-core",
+    "redis[hiredis]>=5.2.0",
+    "pydantic>=2.10.0",
+]
+
+[project.optional-dependencies]
+json = []
+queue = []
+vector = [
+    "redisvl==0.27.2", # Pinned: upstream releases introduce frequent breaking schema changes
+    "numpy>=2.5.4",
+]
+all = [
+    "soc-redis[json,queue,vector]",
+]
+
+[tool.uv.sources]
+soc-core = { workspace = true }

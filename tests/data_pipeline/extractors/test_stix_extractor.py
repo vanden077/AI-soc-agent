@@ -2,7 +2,6 @@ import re
 
 import pytest
 from src.data_pipeline.extractors.stix_extractor import StixExtractor
-
 from tests.dataset_test import STIX_MOCK
 
 

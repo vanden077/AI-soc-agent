@@ -4,8 +4,9 @@ from unittest.mock import MagicMock
 import pytest
 from src.constants import Settings
 from src.embedding.interfaces import IEmbeddingEngine
-from src.persistence.interfaces import IVectorIngestionEngine
 from src.startup.pipeline import run_pipeline
+
+from soc_core.interfaces.persistence import IVectorIngestionEngine
 
 
 def test_run_pipeline_nominal_executes_stix_pipeline_and_closes_engine(

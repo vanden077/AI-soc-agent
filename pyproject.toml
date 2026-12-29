@@ -1,34 +1,41 @@
 [project]
 name = "soc-agent"
-version = "0.1.0"
+version = "0.2.0"
 description = "AI Soc analyst performing MITRE correlations."
-readme = "README.md"
 authors = [
     { name = "vanden077", email = "151510724+vanden077@users.noreply.github.com" }
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "soc-core",
+    "soc-redis[all]",
     "fastapi[standard]>=0.115.0",
     "pydantic>=2.10.0",
     "langchain-ollama>=1.1.0",
-    "redis[hiredis]>=5.2.0",
-    "redisvl==0.27.2", # Pinned: upstream releases introduce frequent breaking schema changes
     "ijson>=3.6.0",
-    "numpy>=2.5.4",
     "pyyaml>=6.0.3",
     "fastembed>=0.10.0",
 ]
 
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
+[tool.uv.workspace]
+members = [
+    "packages/soc-core",
+    "packages/soc-redis",
+]
+
+[tool.uv.sources]
+soc-core = { workspace = true }
+soc-redis = { workspace = true }
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
-testpaths = ["tests"]
+testpaths = ["tests", "packages"]
+addopts = ["--import-mode=importlib"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["src", "packages/soc-core/src", "packages/soc-redis/src"]
 
 [build-system]
 requires = ["uv_build>=0.12.10,<0.14.0"]
@@ -45,7 +52,11 @@ dev = [
 ]
 
 [tool.ruff]
-src = ["src"]
+src = [
+    "src",
+    "packages/soc-core/src",
+    "packages/soc-redis/src",
+]
 
 [tool.ruff.lint]
 ignore = ["BLE001", "SIM103"]

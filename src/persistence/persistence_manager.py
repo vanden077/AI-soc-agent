@@ -2,11 +2,13 @@ import importlib
 from collections.abc import Callable
 from typing import Any, ClassVar
 
-from src.persistence.interfaces.i_json_storage_engine import IJsonStorageEngine
-from src.persistence.interfaces.i_persistence_factory import IPersistenceFactory
-from src.persistence.interfaces.i_queue_engine import IQueueEngine
-from src.persistence.interfaces.i_vector_ingestion_engine import IVectorIngestionEngine
-from src.persistence.interfaces.i_vector_search_engine import IVectorSearchEngine
+from soc_core.interfaces.persistence.i_json_storage_engine import IJsonStorageEngine
+from soc_core.interfaces.persistence.i_persistence_factory import IPersistenceFactory
+from soc_core.interfaces.persistence.i_queue_engine import IQueueEngine
+from soc_core.interfaces.persistence.i_vector_ingestion_engine import (
+    IVectorIngestionEngine,
+)
+from soc_core.interfaces.persistence.i_vector_search_engine import IVectorSearchEngine
 from src.persistence.providers.persistence_provider import PersistenceProvider
 
 
@@ -18,7 +20,7 @@ class PersistenceManager:
 
     _FACTORY_REGISTRY: ClassVar[dict[PersistenceProvider, str]] = {
         PersistenceProvider.REDIS: (
-            "src.persistence.engine.redis.redis_factory.redis_factory.RedisPersistenceFactory"
+            "soc_redis.redis_factory.redis_factory.RedisPersistenceFactory"
         ),
     }
 

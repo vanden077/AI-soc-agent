@@ -4,6 +4,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from soc_core.interfaces.persistence import (
+    IJsonStorageEngine,
+    IQueueEngine,
+    IVectorSearchEngine,
+)
 from src.api.dev_setup import configure_dev_helpers
 from src.api.routers import (
     health_route,
@@ -16,11 +21,6 @@ from src.api.websocket import WebSocketConnectionManager
 from src.constants import Settings
 from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
-from src.persistence.interfaces import (
-    IJsonStorageEngine,
-    IQueueEngine,
-    IVectorSearchEngine,
-)
 from src.startup import (
     download_stix_file,
     init_embedding_engine,

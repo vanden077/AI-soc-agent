@@ -1,15 +1,15 @@
 import asyncio
 import logging
 
-from src.api.services import JobProgressService
-from src.constants import Settings
-from src.embedding.interfaces import IEmbeddingEngine
-from src.llm.interfaces import ILlmEngine
-from src.persistence.interfaces import (
+from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
     IVectorSearchEngine,
 )
+from src.api.services import JobProgressService
+from src.constants import Settings
+from src.embedding.interfaces import IEmbeddingEngine
+from src.llm.interfaces import ILlmEngine
 from src.worker import AnalysisWorker
 
 logger = logging.getLogger(__name__)
