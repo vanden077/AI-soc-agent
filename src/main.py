@@ -158,7 +158,7 @@ async def lifespan(ai_soc_agent: FastAPI):
     logger.info("👋 Gracefully closed app... Bye")
 
 
-app = FastAPI(title="AI Soc agent.", lifespan=lifespan, docs_url=None)
+app = FastAPI(title="AI Soc agent.", lifespan=lifespan)
 app.include_router(health_route)
 app.include_router(threat_analyzer)
 app.include_router(threat_jobs)
