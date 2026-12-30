@@ -2,8 +2,11 @@ from unittest.mock import patch
 
 import pytest
 from fastembed import TextEmbedding
-from src.constants import Settings
-from src.embedding.engine.fastembed.fastembed_engine import FastEmbedEngine
+
+from embedding_service.embedding.engine.fastembed.fastembed_engine import (
+    FastEmbedEngine,
+)
+from embedding_service.settings import Settings
 
 
 @pytest.fixture

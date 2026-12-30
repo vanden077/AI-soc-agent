@@ -1,8 +1,8 @@
 import importlib
 from typing import Any, ClassVar
 
+from embedding_service.embedding.provider.embedding_provider import EmbeddingProvider
 from soc_core.interfaces.embedding.i_embedding_engine import IEmbeddingEngine
-from src.embedding.providers.embedding_provider import EmbeddingProvider
 
 
 class EmbeddingManager:
@@ -11,7 +11,7 @@ class EmbeddingManager:
     """
 
     _ENGINE_REGISTRY: ClassVar[dict[EmbeddingProvider, str]] = {
-        EmbeddingProvider.FASTEMBED: "src.embedding.engine.fastembed.fastembed_engine.FastEmbedEngine",
+        EmbeddingProvider.FASTEMBED: "embedding_service.embedding.engine.fastembed.fastembed_engine.FastEmbedEngine",
     }
 
     def __init__(self, provider: str, model_name: str) -> None:

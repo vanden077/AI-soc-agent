@@ -1,5 +1,5 @@
 [run]
-source = src, packages/soc-core/src, packages/soc-redis/src
+source = src, packages/soc-core/src, packages/soc-redis/src, services/embedding/src
 omit =
     */.venv/*
     tests/*

@@ -1,9 +1,9 @@
 import logging
 
+from soc_core.interfaces.embedding import IEmbeddingEngine
 from soc_core.interfaces.persistence import IVectorIngestionEngine
 from src.constants import Settings
 from src.data_pipeline import StixPipeline
-from src.embedding.interfaces import IEmbeddingEngine
 from src.persistence import PersistenceManager
 
 logger = logging.getLogger(__name__)

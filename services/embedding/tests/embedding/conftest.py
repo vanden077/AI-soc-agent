@@ -2,6 +2,7 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+
 from soc_core.interfaces.embedding.i_embedding_engine import IEmbeddingEngine
 
 

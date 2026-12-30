@@ -1,6 +1,7 @@
 import asyncio
 import logging
 
+from soc_core.interfaces.embedding import IEmbeddingEngine
 from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
@@ -8,7 +9,6 @@ from soc_core.interfaces.persistence import (
 )
 from src.api.schemas import AnalysisJobRecord, JobStatus
 from src.api.services import ForensicService
-from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
 from src.soc_agent.schemas import ThreatAnalysis
 

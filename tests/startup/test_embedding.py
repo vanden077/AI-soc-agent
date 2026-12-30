@@ -3,8 +3,9 @@ from unittest.mock import MagicMock
 
 import pytest
 from src.constants import Settings
-from src.embedding.interfaces import IEmbeddingEngine
 from src.startup.embedding import init_embedding_engine
+
+from soc_core.interfaces.embedding import IEmbeddingEngine
 
 
 def test_init_embedding_engine_nominal_configures_loggers_and_returns_engine(

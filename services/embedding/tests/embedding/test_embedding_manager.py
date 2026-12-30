@@ -1,10 +1,12 @@
 from types import SimpleNamespace
 
 import pytest
-from src.embedding.embedding_manager import EmbeddingManager
-from soc_core.interfaces.embedding.i_embedding_engine import IEmbeddingEngine
-from src.embedding.providers.embedding_provider import EmbeddingProvider
-from tests.embedding.conftest import DummyEmbeddingEngine
+
+from embedding_service.embedding.embedding_manager import EmbeddingManager
+from embedding_service.embedding.provider.embedding_provider import EmbeddingProvider
+from soc_core.interfaces.embedding import IEmbeddingEngine
+
+from .conftest import DummyEmbeddingEngine
 
 
 def test_init_resolves_registered_provider_and_exposes_engine(
@@ -18,7 +20,7 @@ def test_init_resolves_registered_provider_and_exposes_engine(
         clear=True,
     )
     mocker.patch(
-        "src.embedding.embedding_manager.importlib.import_module",
+        "embedding_service.embedding.embedding_manager.importlib.import_module",
         return_value=SimpleNamespace(DummyEmbeddingEngine=dummy_embedding_engine_cls),
     )
 
@@ -31,6 +33,21 @@ def test_init_resolves_registered_provider_and_exposes_engine(
     assert isinstance(manager.engine, dummy_embedding_engine_cls)
     assert manager.engine.model_name == "BAAI/bge-small-en-v1.5"
     assert manager.engine.engine_name == "Dummy"
+
+
+@pytest.mark.parametrize(
+    ("provider", "dotted_path"),
+    list(EmbeddingManager._ENGINE_REGISTRY.items()),
+)
+def test_engine_registry_paths_are_importable_and_valid(
+    provider: EmbeddingProvider,
+    dotted_path: str,
+) -> None:
+    """Contract: every path registered in _ENGINE_REGISTRY resolves to a valid IEmbeddingEngine subclass."""
+    engine_cls = EmbeddingManager._load_engine_class(dotted_path)
+
+    assert isinstance(engine_cls, type)
+    assert issubclass(engine_cls, IEmbeddingEngine)
 
 
 def test_init_raises_value_error_on_unsupported_provider() -> None:

@@ -24,6 +24,7 @@ USER appuser
 COPY --chown=appuser:appuser pyproject.toml uv.lock ./
 COPY --chown=appuser:appuser packages/soc-core/pyproject.toml packages/soc-core/pyproject.toml
 COPY --chown=appuser:appuser packages/soc-redis/pyproject.toml packages/soc-redis/pyproject.toml
+COPY --chown=appuser:appuser services/embedding/pyproject.toml services/embedding/pyproject.toml
 
 # 2. Install third party depedencies (without local projects)
 RUN --mount=type=cache,target=/home/appuser/.cache/uv,uid=${UID},gid=${GID} \
@@ -31,6 +32,7 @@ RUN --mount=type=cache,target=/home/appuser/.cache/uv,uid=${UID},gid=${GID} \
 
 # 3. Copy original source code and packages source code
 COPY --chown=appuser:appuser packages/ packages/
+COPY --chown=appuser:appuser services/embedding/ services/embedding/
 COPY --chown=appuser:appuser src/ src/
 
 # 4. Install internal packages (soc-core, soc-redis, soc-agent) into .venv

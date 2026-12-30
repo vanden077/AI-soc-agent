@@ -1,13 +1,13 @@
 import asyncio
 import logging
 
+from soc_core.interfaces.embedding import IEmbeddingEngine
 from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
     IVectorSearchEngine,
 )
 from src.constants import Settings
-from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
 from src.worker import AnalysisWorker
 

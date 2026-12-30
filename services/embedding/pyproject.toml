@@ -1,0 +1,29 @@
+[build-system]
+requires = ["uv_build>=0.12.10,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "soc-embedding-service"
+version = "0.1.0"
+description = "Autonomous Embedding HTTP microservice for AI-soc-agent."
+requires-python = ">=3.13"
+dependencies = [
+    "soc-core",
+    "fastapi[standard]>=0.115.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+]
+
+[project.optional-dependencies]
+fastembed = [
+    "fastembed>=0.10.0",
+]
+all = [
+    "soc-embedding-service[fastembed]",
+]
+
+[tool.uv.sources]
+soc-core = { workspace = true }
+
+[tool.uv.build-backend]
+module-name = "embedding_service"

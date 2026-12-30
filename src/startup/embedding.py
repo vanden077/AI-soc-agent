@@ -1,8 +1,8 @@
 import logging
 
+from embedding_service.embedding import EmbeddingManager
+from soc_core.interfaces.embedding import IEmbeddingEngine
 from src.constants import Settings
-from src.embedding import EmbeddingManager
-from src.embedding.interfaces import IEmbeddingEngine
 
 logger = logging.getLogger(__name__)
 

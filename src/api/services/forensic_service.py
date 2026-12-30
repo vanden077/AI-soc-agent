@@ -2,9 +2,9 @@ import logging
 
 from fastapi import HTTPException, status
 
+from soc_core.interfaces.embedding import IEmbeddingEngine
 from soc_core.interfaces.persistence import IVectorSearchEngine
 from src.api.schemas import AvailablePlatforms
-from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
 from src.soc_agent.schemas import ThreatAnalysis
 from src.workflow import SocAgentWorkflow

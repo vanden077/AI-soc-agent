@@ -3,8 +3,11 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 from fastembed import TextEmbedding
-from src.constants import Settings
-from src.embedding.engine.fastembed.fastembed_engine import FastEmbedEngine
+
+from embedding_service.embedding.engine.fastembed.fastembed_engine import (
+    FastEmbedEngine,
+)
+from embedding_service.settings import Settings
 
 
 def test_fastembed_engine_init(

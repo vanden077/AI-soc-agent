@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from soc_core.interfaces.embedding import IEmbeddingEngine
 from soc_core.interfaces.persistence import (
     IJsonStorageEngine,
     IQueueEngine,
@@ -16,7 +17,6 @@ from src.api.routers import (
     threat_jobs,
 )
 from src.constants import Settings
-from src.embedding.interfaces import IEmbeddingEngine
 from src.llm.interfaces import ILlmEngine
 from src.startup import (
     download_stix_file,
