@@ -1,7 +1,7 @@
 import importlib
 from typing import Any, ClassVar
 
-from src.embedding.interfaces.i_embedding_engine import IEmbeddingEngine
+from soc_core.interfaces.embedding.i_embedding_engine import IEmbeddingEngine
 from src.embedding.providers.embedding_provider import EmbeddingProvider
 
 

@@ -1,6 +1,6 @@
 from fastembed import TextEmbedding
 
-from src.embedding.interfaces.i_embedding_engine import IEmbeddingEngine
+from soc_core.interfaces.embedding.i_embedding_engine import IEmbeddingEngine
 
 
 class FastEmbedEngine(IEmbeddingEngine[TextEmbedding]):

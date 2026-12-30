@@ -1,3 +1,3 @@
-from .i_embedding_engine import IEmbeddingEngine
+from soc_core.interfaces.embedding import IEmbeddingEngine
 
 __all__ = ["IEmbeddingEngine"]

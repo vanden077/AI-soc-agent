@@ -70,7 +70,7 @@ flowchart TB
 
 | Component                         | File                                       | Responsibility                                                                                         |
 |:----------------------------------|:-------------------------------------------|:-------------------------------------------------------------------------------------------------------|
-| **`IEmbeddingEngine[EmbEngine]`** | `interfaces/i_embedding_engine.py`         | Generic abstract base class defining `embed_query`, `embed_documents`, and engine metadata properties. |
+| **`IEmbeddingEngine[EmbEngine]`** | `../../packages/soc-core/src/soc_core/interfaces/embedding/i_embedding_engine.py`         | Generic abstract base class defining `embed_query`, `embed_documents`, and engine metadata properties. |
 | **`EmbeddingProvider`**           | `providers/embedding_provider.py`          | `StrEnum` registry of supported embedding backends (`huggingface`).                                    |
 | **`EmbeddingManager`**            | `embedding_manager.py`                     | Dynamic factory resolving provider strings into concrete `IEmbeddingEngine` instances.                 |
 | **`HuggingFaceEngine`**           | `engine/huggingface/huggingface_engine.py` | Local SentenceTransformers adapter executing CPU-friendly dense embeddings.                            |

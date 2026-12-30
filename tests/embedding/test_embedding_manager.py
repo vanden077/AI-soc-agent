@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 from src.embedding.embedding_manager import EmbeddingManager
-from src.embedding.interfaces.i_embedding_engine import IEmbeddingEngine
+from soc_core.interfaces.embedding.i_embedding_engine import IEmbeddingEngine
 from src.embedding.providers.embedding_provider import EmbeddingProvider
 from tests.embedding.conftest import DummyEmbeddingEngine
 
