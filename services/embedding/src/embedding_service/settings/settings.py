@@ -18,8 +18,3 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL_NAME: str = Field(
         description="Embedding model to use, ex: all-MiniLM-L6-v2, all-mpnet-base-v2 etc..."
     )
-    EMBEDDING_DIMENSION: int = Field(
-        gt=0,
-        description="Strict geometric vector dimension required by the EMBEDDING_MODEL_NAME (e.g., 384 for all-MiniLM-L6-v2, 768, 1536). "
-        "Must match the linked vectorial database active search index.",
-    )

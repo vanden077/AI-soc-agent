@@ -10,7 +10,6 @@ def _session_settings() -> Settings:
         ENV="development",
         EMBEDDING_ENGINE="fastembed",
         EMBEDDING_MODEL_NAME="all-MiniLM-L6-v2",
-        EMBEDDING_DIMENSION=384,
     )
 
 
